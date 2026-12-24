@@ -1,0 +1,68 @@
+name: Deploy ReWeb Studio Demos to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit & Integration Tests
+        run: npm run test
+
+      - name: Build static bundle & prospect OG routes
+        env:
+          VITE_BASE_PATH: /reweb-demos/
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://devmtn30.github.io/reweb-demos' }}
+          VITE_AGENCY_NAME: ${{ vars.VITE_AGENCY_NAME || 'ReWeb Studio' }}
+          VITE_AGENCY_KAKAO_URL: ${{ vars.VITE_AGENCY_KAKAO_URL }}
+          VITE_AGENCY_EMAIL: ${{ vars.VITE_AGENCY_EMAIL }}
+          VITE_AGENCY_PHONE: ${{ vars.VITE_AGENCY_PHONE }}
+          VITE_OFFER_REGULAR_KRW: ${{ vars.VITE_OFFER_REGULAR_KRW || '1200000' }}
+          VITE_OFFER_EARLYBIRD_KRW: ${{ vars.VITE_OFFER_EARLYBIRD_KRW || '490000' }}
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

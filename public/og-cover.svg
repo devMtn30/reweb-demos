@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#090B10" />
+  <rect x="70" y="70" width="1060" height="490" rx="32" fill="#111622" stroke="#10B981" stroke-opacity="0.35" stroke-width="2" />
+  <rect x="130" y="140" width="270" height="42" rx="21" fill="#10B981" fill-opacity="0.18" />
+  <text x="265" y="167" text-anchor="middle" fill="#34D399" font-family="sans-serif" font-size="18" font-weight="800">MOBILE REDESIGN PREVIEW</text>
+  <text x="130" y="290" fill="#FFFFFF" font-family="sans-serif" font-size="72" font-weight="900">ReWeb Studio</text>
+  <text x="130" y="368" fill="#94A3B8" font-family="sans-serif" font-size="32" font-weight="600">무료 모바일 리뉴얼 라이브 시안</text>
+  <text x="130" y="424" fill="#CBD5E1" font-family="sans-serif" font-size="24" font-weight="500">인테리어 · 세무 · 필라테스 · 학원 · 치과</text>
+  <rect x="130" y="472" width="270" height="50" rx="14" fill="#10B981" />
+  <text x="265" y="504" text-anchor="middle" fill="#090B10" font-family="sans-serif" font-size="21" font-weight="800">라이브 시안 확인 →</text>
+</svg>
