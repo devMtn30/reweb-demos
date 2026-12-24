@@ -21,11 +21,16 @@ describe('ReWeb Studio App', () => {
     render(<App />);
     fireEvent.click(screen.getByText('아틀리에 공간 인테리어').closest('button')!);
 
+    // Verify interior archive filter works
+    fireEvent.click(screen.getByRole('button', { name: '상업 공간' }));
+    expect(screen.getByText('청담 에이치 쇼룸')).toBeInTheDocument();
+    expect(screen.queryByText('압구정 현대 42평')).toBeNull();
+
     const auditBtn = screen.getByRole('button', { name: /개선 포인트/i });
     fireEvent.click(auditBtn);
     expect(screen.getAllByText(/BEFORE · 불편 요소/i)).toHaveLength(3);
 
-    fireEvent.click(screen.getByRole('button', { name: '이 시안 적용 문의' }));
+    fireEvent.click(screen.getByRole('button', { name: '적용 문의하기' }));
     const dialog = await screen.findByRole('dialog');
     expect(dialog).toBeInTheDocument();
     expect(dialog.textContent).not.toContain('docs/');

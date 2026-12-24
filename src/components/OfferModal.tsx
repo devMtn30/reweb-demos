@@ -60,29 +60,29 @@ export function OfferModal({ open, prospect, onClose }: OfferModalProps) {
           <X className="h-5 w-5" />
         </button>
 
-        <span className="inline-flex rounded-full bg-emerald-500/20 px-2.5 py-1 text-[11px] font-extrabold text-emerald-300">
+        <span className="inline-flex rounded-full border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-[11px] font-semibold text-neutral-300">
           초기 포트폴리오 특가 · 월 3곳 한정
         </span>
 
-        <h2 id="offer-modal-title" className="mt-3 text-xl font-extrabold text-white">
+        <h2 id="offer-modal-title" className="font-serif-kr mt-3 text-xl font-medium text-white">
           {prospect.businessName} 시안 그대로 적용하기
         </h2>
-        <p className="mt-1 text-sm text-slate-300">
+        <p className="mt-1 text-sm text-neutral-400">
           보신 화면 그대로 문구·사진·도메인만 연결해 3일 안에 오픈해 드립니다.
         </p>
 
-        <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4">
+        <div className="mt-4 rounded-xl border border-neutral-800 bg-neutral-900/70 p-4">
           <div className="flex items-baseline gap-2.5">
-            <span className="text-3xl font-black text-white">
+            <span className="text-3xl font-bold text-white">
               {formatKrw(agency.offerEarlyBirdKrw)}
             </span>
-            <span className="text-sm font-semibold text-slate-400 line-through">
+            <span className="text-sm font-medium text-neutral-500 line-through">
               {formatKrw(agency.offerRegularKrw)}
             </span>
           </div>
-          <p className="mt-1 text-xs text-emerald-300">1회 제작비 · 서버/호스팅 유지비 0원 세팅 포함</p>
+          <p className="mt-1 text-xs text-neutral-400">1회 제작비 · 서버/호스팅 유지비 0원 세팅 포함</p>
 
-          <ul className="mt-3 space-y-1.5 text-xs text-slate-200">
+          <ul className="mt-3 space-y-1.5 text-xs text-neutral-200">
             {[
               '기존 도메인 연결 + SSL 보안 인증서 무료 적용',
               '실제 사진·로고·가격표·네이버 지도 교체 (수정 2회 포함)',
@@ -90,7 +90,7 @@ export function OfferModal({ open, prospect, onClose }: OfferModalProps) {
               '최종 확인 후 만족 시 결제 (리스크 ZERO)',
             ].map((item) => (
               <li key={item} className="flex items-start gap-2">
-                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-neutral-400" />
                 <span>{item}</span>
               </li>
             ))}

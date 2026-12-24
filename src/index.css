@@ -10,13 +10,18 @@
     font-family:
       'Pretendard Variable',
       'Pretendard',
-      'Plus Jakarta Sans',
       -apple-system,
       BlinkMacSystemFont,
       system-ui,
       sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .font-serif-kr {
+    font-family: 'Noto Serif KR', Georgia, 'Times New Roman', serif;
   }
 }
 
