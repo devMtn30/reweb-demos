@@ -16,11 +16,19 @@ const currentUrl = (getArg('--url') || '').trim();
 const issuesRaw = getArg('--issues') || '';
 const addTracker = process.argv.includes('--add-tracker');
 
-const VALID = new Set(['interior', 'tax-legal', 'fitness', 'academy', 'clinic-b2b']);
+const VALID = new Set([
+  'interior',
+  'tax-legal',
+  'fitness',
+  'academy',
+  'clinic-b2b',
+  'demolition',
+  'scrap-metal',
+]);
 if (!/^[a-z0-9-]+$/.test(slug) || !name || !region || !VALID.has(industry)) {
   console.log('Usage:');
   console.log(
-    '  npm run new-prospect -- --slug <slug> --industry <interior|tax-legal|fitness|academy|clinic-b2b> --name "<업체명>" --region "<지역>" [--phone "..."] [--url "..."] [--issues "문제1,문제2,문제3"] [--add-tracker]',
+    '  npm run new-prospect -- --slug <slug> --industry <interior|tax-legal|fitness|academy|clinic-b2b|demolition|scrap-metal> --name "<업체명>" --region "<지역>" [--phone "..."] [--url "..."] [--issues "문제1,문제2,문제3"] [--add-tracker]',
   );
   process.exit(1);
 }
@@ -55,6 +63,8 @@ const headlineByIndustry = {
   fitness: `하루 50분, 몸이 달라지는\n${name} 프라이빗 케어`,
   academy: `성적과 합격을 증명하는\n${region} ${name}`,
   'clinic-b2b': `과잉 없는 정밀 진단,\n${region} ${name}`,
+  demolition: `추가금 없는 직영 철거,\n${region} ${name}`,
+  'scrap-metal': `전자 계근대 100% 공개,\n${region} ${name}`,
 };
 
 const prospect = {

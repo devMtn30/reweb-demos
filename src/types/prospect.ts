@@ -3,7 +3,9 @@ export type IndustryKey =
   | 'tax-legal'
   | 'fitness'
   | 'academy'
-  | 'clinic-b2b';
+  | 'clinic-b2b'
+  | 'demolition'
+  | 'scrap-metal';
 
 export interface AuditIssue {
   before: string;

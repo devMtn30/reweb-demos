@@ -120,7 +120,7 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
         <section className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#111622] p-5">
           <h1 className="text-lg font-extrabold text-white">타깃 업체 정보 입력</h1>
 
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {INDUSTRY_LIST.map((item) => (
               <button
                 key={item.key}

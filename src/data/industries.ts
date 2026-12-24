@@ -181,6 +181,70 @@ export const INDUSTRY_THEMES: Record<IndustryKey, IndustryTheme> = {
       },
     ],
   },
+  demolition: {
+    key: 'demolition',
+    label: '철거 · 상가 원상복구',
+    shortLabel: '철거·원상복구',
+    description: '직영 시공 신뢰감 · 평수별 개략 견적 · 고철/집기 매입 상계 차감 강조',
+    pageBg: '#141619',
+    surfaceBg: '#1D2025',
+    surfaceAltBg: '#252930',
+    borderColor: 'rgba(255, 255, 255, 0.14)',
+    textPrimary: '#F5F5F4',
+    textMuted: '#A8A29E',
+    accent: '#D97706',
+    accentText: '#FFFFFF',
+    accentSoft: 'rgba(217, 119, 6, 0.16)',
+    badgeBg: '#D97706',
+    badgeText: '#FFFFFF',
+    isDark: true,
+    defaultIssues: [
+      {
+        before: '직영 시공 여부와 배상책임보험·폐기물 허가 정보가 보이지 않아 신뢰하기 어렵습니다.',
+        after: '100% 직영팀 · 영업배상책임보험 · 폐기물 수집운반 허가를 상단 신뢰 바에 고정 노출했습니다.',
+      },
+      {
+        before: '블로그 글만 나열돼 있어 평수별 작업 기간과 대략 비용을 가늠하기 힘듭니다.',
+        after: '공간 유형 + 평수 슬라이더로 예상 작업일과 고철/집기 상계 혜택을 바로 확인할 수 있습니다.',
+      },
+      {
+        before: '폐업·원상복구 급건 고객이 스마트폰에서 바로 전화할 버튼이 눈에 띄지 않습니다.',
+        after: '모바일 하단 고정 직통 전화 바와 사진 1장 무료 방문 견적 모달로 1탭 연결합니다.',
+      },
+    ],
+  },
+  'scrap-metal': {
+    key: 'scrap-metal',
+    label: '고물상 · 고철·비철 매입',
+    shortLabel: '고물상·비철',
+    description: '전자 계근대 100% 공개 · 당일 현금정산 · 1t~25t 집게차 출장 수거 안내',
+    pageBg: '#F3F4F6',
+    surfaceBg: '#FFFFFF',
+    surfaceAltBg: '#E5E7EB',
+    borderColor: '#D1D5DB',
+    textPrimary: '#111827',
+    textMuted: '#4B5563',
+    accent: '#B45309',
+    accentText: '#FFFFFF',
+    accentSoft: '#FEF3C7',
+    badgeBg: '#15803D',
+    badgeText: '#FFFFFF',
+    isDark: false,
+    defaultIssues: [
+      {
+        before: '계근 투명성과 정산 방식 안내가 없어 전화 전 단가·중량 걱정이 큽니다.',
+        after: '전자 계근대 100% 공개와 당일 계좌이체/현금정산 원칙을 첫 화면에 선명하게 명시했습니다.',
+      },
+      {
+        before: '고철·구리·알루미늄·폐전선 중 무엇을 매입하는지 한눈에 보기 어렵습니다.',
+        after: '비철금속·고철·공장 설비 3개 탭 매입 품목표와 오늘 단가 문의 버튼으로 정리했습니다.',
+      },
+      {
+        before: '출장 수거 가능 차량 톤수와 야드 위치가 블로그 깊숙이 묻혀 있습니다.',
+        after: '1t~25t 집게차 배차 안내, 3단계 수거 절차, 계근장 위치를 하단 전화 바로 즉시 연결했습니다.',
+      },
+    ],
+  },
 };
 
 export const INDUSTRY_LIST: IndustryTheme[] = Object.values(INDUSTRY_THEMES);
@@ -233,6 +297,8 @@ export function buildProspectDraft(input: {
     fitness: `하루 50분, 몸이 달라지는\n${businessName} 프라이빗 케어`,
     academy: `성적과 합격을 증명하는\n${region} ${businessName}`,
     'clinic-b2b': `과잉 없는 정밀 진단,\n${region} ${businessName}`,
+    demolition: `추가금 없는 직영 철거,\n${region} ${businessName}`,
+    'scrap-metal': `전자 계근대 100% 공개,\n${region} ${businessName}`,
   };
 
   const servicesMap: Record<IndustryKey, ProspectConfig['services']> = {
@@ -260,6 +326,16 @@ export function buildProspectDraft(input: {
       { name: '정밀 3D 검진 & 1:1 상담', price: '사전 예약제', summary: '디지털 CT 기반 정밀 진단과 투명한 치료 계획 안내', highlight: true },
       { name: '심미 · 보철 · 임플란트', price: '상담 후 안내', summary: '자연치아 보존 원칙을 최우선으로 한 맞춤 진료' },
       { name: '야간 · 토요 예약 진료', price: '직장인 맞춤', summary: '바쁜 일정에도 대기 시간을 최소화한 사전 예약 시스템' },
+    ],
+    demolition: [
+      { name: '상가 · 사무실 원상복구', price: '평당 12만 원~', summary: '임대인 검수 기준 완벽 준수, 집기·고철 매입 상계 차감', highlight: true },
+      { name: '식당 · 카페 폐업 철거', price: '방문 무료 견적', summary: '주방 설비·덕트·가벽 철거 및 정식 폐기물 반출 일괄 처리' },
+      { name: '인테리어 · 공장 내부 철거', price: '맞춤 견적', summary: '직영 장비 투입, 야간·휴일 소음 저감 공정 지원' },
+    ],
+    'scrap-metal': [
+      { name: '구리 · 비철금속 최고가 매입', price: '당일 시세 적용', summary: 'A동·상동·신주·스텐·알루미늄 전자 계근 후 즉시 정산', highlight: true },
+      { name: '고철 · 중량철 · 구조물 수거', price: '1t~25t 집게차', summary: '현장 직접 상차 및 대량 물량 당일 배차 지원' },
+      { name: '폐전선 · 공장 설비 · 철거 부산물', price: '방문 견적 무료', summary: '철거·이전 현장 불용 자재 일괄 매입 및 계량표 발급' },
     ],
   };
 

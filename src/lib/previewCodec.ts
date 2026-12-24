@@ -7,6 +7,8 @@ const VALID_INDUSTRIES = new Set<IndustryKey>([
   'fitness',
   'academy',
   'clinic-b2b',
+  'demolition',
+  'scrap-metal',
 ]);
 
 function utf8ToBase64Url(str: string): string {

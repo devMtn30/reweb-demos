@@ -6,8 +6,10 @@ import { OfferModal } from './OfferModal';
 import { PreviewBanner } from './PreviewBanner';
 import { AcademyLayout } from './templates/AcademyLayout';
 import { ClinicLayout } from './templates/ClinicLayout';
+import { DemolitionLayout } from './templates/DemolitionLayout';
 import { InteriorLayout } from './templates/InteriorLayout';
 import { PilatesLayout } from './templates/PilatesLayout';
+import { ScrapMetalLayout } from './templates/ScrapMetalLayout';
 import { TaxLegalLayout } from './templates/TaxLegalLayout';
 
 interface ProspectSiteProps {
@@ -21,6 +23,8 @@ const MODAL_ACCENT: Record<ProspectConfig['industry'], { bg: string; text: strin
   fitness: { bg: '#24201C', text: '#F7F4EE' },
   academy: { bg: '#1E3A5F', text: '#FFFFFF' },
   'clinic-b2b': { bg: '#2B6B68', text: '#FFFFFF' },
+  demolition: { bg: '#D97706', text: '#FFFFFF' },
+  'scrap-metal': { bg: '#B45309', text: '#FFFFFF' },
 };
 
 export function ProspectSite({ prospect, onGoHome }: ProspectSiteProps) {
@@ -47,6 +51,12 @@ export function ProspectSite({ prospect, onGoHome }: ProspectSiteProps) {
       )}
       {prospect.industry === 'clinic-b2b' && (
         <ClinicLayout prospect={prospect} onOpenConsult={openConsult} />
+      )}
+      {prospect.industry === 'demolition' && (
+        <DemolitionLayout prospect={prospect} onOpenConsult={openConsult} />
+      )}
+      {prospect.industry === 'scrap-metal' && (
+        <ScrapMetalLayout prospect={prospect} onOpenConsult={openConsult} />
       )}
 
       <PreviewBanner

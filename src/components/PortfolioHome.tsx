@@ -16,6 +16,8 @@ const THUMBNAIL_BY_INDUSTRY: Record<IndustryKey, string> = {
   fitness: 'pilates-hero.webp',
   academy: 'academy-hero.webp',
   'clinic-b2b': 'clinic-hero.webp',
+  demolition: 'demolition-hero.webp',
+  'scrap-metal': 'scrap-hero.webp',
 };
 
 export function PortfolioHome({ onOpenDemo, onOpenBuilder }: PortfolioHomeProps) {
@@ -49,11 +51,11 @@ export function PortfolioHome({ onOpenDemo, onOpenBuilder }: PortfolioHomeProps)
           <h1 className="font-serif-kr text-3xl font-medium leading-[1.3] tracking-tight text-white sm:text-5xl">
             업종별 실제 레퍼런스 기준으로 설계한
             <br />
-            5대 고단가 리뉴얼 시안
+            7대 고단가 · 현장 업종 리뉴얼 시안
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-neutral-400 sm:text-base">
-            아파트멘터리·대형 세무법인·매거진형 필라테스·대치 아카데미·청담 프리미엄 치과 톤앤매너를
-            반영해 업종마다 전혀 다른 구조로 제작했습니다.
+            인테리어·세무법인·필라테스·아카데미·치과부터 철거·원상복구·고물상(고철·비철 매입)까지
+            현장 고객의 전화 전환 동선에 맞춰 업종마다 전혀 다른 구조로 제작했습니다.
           </p>
         </section>
 

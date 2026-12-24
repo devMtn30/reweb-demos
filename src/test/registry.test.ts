@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { CLIENT_PROSPECTS, getProspectBySlug } from '../data/registry';
 
 describe('client prospect registry', () => {
-  it('loads all 5 flagship industry demos with complete required fields', () => {
-    expect(CLIENT_PROSPECTS).toHaveLength(5);
+  it('loads all 7 flagship and field industry demos with complete required fields', () => {
+    expect(CLIENT_PROSPECTS).toHaveLength(7);
     const industries = new Set(CLIENT_PROSPECTS.map((p) => p.industry));
     expect(industries).toEqual(
-      new Set(['interior', 'tax-legal', 'fitness', 'academy', 'clinic-b2b']),
+      new Set(['interior', 'tax-legal', 'fitness', 'academy', 'clinic-b2b', 'demolition', 'scrap-metal']),
     );
     for (const p of CLIENT_PROSPECTS) {
       expect(p.slug).toMatch(/^[a-z0-9-]+$/);

@@ -10,6 +10,8 @@ const ORDER = [
   'lumina-pilates',
   'prime-academy',
   'clear-dental',
+  'taesan-demolition',
+  'hanbit-metal',
 ];
 
 export const CLIENT_PROSPECTS: ProspectConfig[] = Object.values(clientModules)
