@@ -24,11 +24,17 @@ const VALID = new Set([
   'clinic-b2b',
   'demolition',
   'scrap-metal',
+  'plumbing-leak',
+  'waste-disposal',
+  'moving-cargo',
+  'aircon-hvac',
+  'waterproofing-exterior',
+  'signage-exterior',
 ]);
 if (!/^[a-z0-9-]+$/.test(slug) || !name || !region || !VALID.has(industry)) {
   console.log('Usage:');
   console.log(
-    '  npm run new-prospect -- --slug <slug> --industry <interior|tax-legal|fitness|academy|clinic-b2b|demolition|scrap-metal> --name "<업체명>" --region "<지역>" [--phone "..."] [--url "..."] [--issues "문제1,문제2,문제3"] [--add-tracker]',
+    '  npm run new-prospect -- --slug <slug> --industry <interior|tax-legal|fitness|academy|clinic-b2b|demolition|scrap-metal|plumbing-leak|waste-disposal|moving-cargo|aircon-hvac|waterproofing-exterior|signage-exterior> --name "<업체명>" --region "<지역>" [--phone "..."] [--url "..."] [--issues "문제1,문제2,문제3"] [--add-tracker]',
   );
   process.exit(1);
 }
@@ -65,6 +71,12 @@ const headlineByIndustry = {
   'clinic-b2b': `과잉 없는 정밀 진단,\n${region} ${name}`,
   demolition: `추가금 없는 직영 철거,\n${region} ${name}`,
   'scrap-metal': `전자 계근대 100% 공개,\n${region} ${name}`,
+  'plumbing-leak': `미발견 시 출장비 0원,\n${region} ${name}`,
+  'waste-disposal': `정식 허가 투명 정찰제,\n${region} ${name}`,
+  'moving-cargo': `추가금 없는 확정 배차,\n${region} ${name}`,
+  'aircon-hvac': `완전 분해 살균·정밀 시공,\n${region} ${name}`,
+  'waterproofing-exterior': `정품 자재 · 보증 5년 시공,\n${region} ${name}`,
+  'signage-exterior': `자체 공장 직영 디자인 간판,\n${region} ${name}`,
 };
 
 const prospect = {

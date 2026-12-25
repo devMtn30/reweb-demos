@@ -9,6 +9,12 @@ const VALID_INDUSTRIES = new Set<IndustryKey>([
   'clinic-b2b',
   'demolition',
   'scrap-metal',
+  'plumbing-leak',
+  'waste-disposal',
+  'moving-cargo',
+  'aircon-hvac',
+  'waterproofing-exterior',
+  'signage-exterior',
 ]);
 
 function utf8ToBase64Url(str: string): string {

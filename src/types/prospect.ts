@@ -5,7 +5,13 @@ export type IndustryKey =
   | 'academy'
   | 'clinic-b2b'
   | 'demolition'
-  | 'scrap-metal';
+  | 'scrap-metal'
+  | 'plumbing-leak'
+  | 'waste-disposal'
+  | 'moving-cargo'
+  | 'aircon-hvac'
+  | 'waterproofing-exterior'
+  | 'signage-exterior';
 
 export interface AuditIssue {
   before: string;

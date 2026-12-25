@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { ArrowUpRight, Check, Wand2 } from 'lucide-react';
 import { formatKrw, getAgencyConfig } from '../config/agency';
-import { INDUSTRY_THEMES } from '../data/industries';
+import { FIELD_INDUSTRY_KEYS, INDUSTRY_THEMES } from '../data/industries';
 import { CLIENT_PROSPECTS } from '../data/registry';
 import { photoUrl } from '../lib/photos';
 import type { IndustryKey } from '../types/prospect';
@@ -18,10 +19,28 @@ const THUMBNAIL_BY_INDUSTRY: Record<IndustryKey, string> = {
   'clinic-b2b': 'clinic-hero.webp',
   demolition: 'demolition-hero.webp',
   'scrap-metal': 'scrap-hero.webp',
+  'plumbing-leak': 'leak-hero.webp',
+  'waste-disposal': 'waste-hero.webp',
+  'moving-cargo': 'cargo-hero.webp',
+  'aircon-hvac': 'hvac-hero.webp',
+  'waterproofing-exterior': 'waterproof-hero.webp',
+  'signage-exterior': 'signage-hero.webp',
 };
+
+type HomeFilter = 'all' | 'field' | 'pro';
 
 export function PortfolioHome({ onOpenDemo, onOpenBuilder }: PortfolioHomeProps) {
   const agency = getAgencyConfig();
+  const [filter, setFilter] = useState<HomeFilter>('all');
+
+  const fieldCount = CLIENT_PROSPECTS.filter((p) => FIELD_INDUSTRY_KEYS.has(p.industry)).length;
+  const proCount = CLIENT_PROSPECTS.length - fieldCount;
+  const visibleProspects =
+    filter === 'all'
+      ? CLIENT_PROSPECTS
+      : filter === 'field'
+        ? CLIENT_PROSPECTS.filter((p) => FIELD_INDUSTRY_KEYS.has(p.industry))
+        : CLIENT_PROSPECTS.filter((p) => !FIELD_INDUSTRY_KEYS.has(p.industry));
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#0D0F12] text-neutral-100">
@@ -51,49 +70,76 @@ export function PortfolioHome({ onOpenDemo, onOpenBuilder }: PortfolioHomeProps)
           <h1 className="font-serif-kr text-3xl font-medium leading-[1.3] tracking-tight text-white sm:text-5xl">
             업종별 실제 레퍼런스 기준으로 설계한
             <br />
-            7대 고단가 · 현장 업종 리뉴얼 시안
+            13대 고단가 · 현장 업종 리뉴얼 시안
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-neutral-400 sm:text-base">
-            인테리어·세무법인·필라테스·아카데미·치과부터 철거·원상복구·고물상(고철·비철 매입)까지
+            인테리어·세무·필라테스·학원·치과부터 철거·고물상·누수·폐기물·용달·에어컨·방수·간판까지
             현장 고객의 전화 전환 동선에 맞춰 업종마다 전혀 다른 구조로 제작했습니다.
           </p>
         </section>
 
-        {/* 5 Flagship Industry Cards with Real Editorial Photography */}
-        <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {CLIENT_PROSPECTS.map((p) => {
-            const theme = INDUSTRY_THEMES[p.industry];
-            return (
+        {/* Category Filter Tabs */}
+        <section className="space-y-6">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="업종 카테고리 필터">
+            {[
+              { key: 'all' as HomeFilter, label: `전체 (${CLIENT_PROSPECTS.length})` },
+              { key: 'field' as HomeFilter, label: `현장·시공 (${fieldCount})` },
+              { key: 'pro' as HomeFilter, label: `전문직·매장 (${proCount})` },
+            ].map((tab) => (
               <button
-                key={p.slug}
+                key={tab.key}
                 type="button"
-                onClick={() => onOpenDemo(p.slug)}
-                className="group overflow-hidden border border-white/10 bg-[#14171D] text-left transition hover:border-white/35"
+                role="tab"
+                aria-selected={filter === tab.key}
+                onClick={() => setFilter(tab.key)}
+                className={`rounded-full border px-4 py-2 text-xs font-bold transition ${
+                  filter === tab.key
+                    ? 'border-white bg-white text-neutral-950'
+                    : 'border-white/15 bg-[#14171D] text-neutral-300 hover:border-white/35'
+                }`}
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-900">
-                  <img
-                    src={photoUrl(THUMBNAIL_BY_INDUSTRY[p.industry])}
-                    alt={p.businessName}
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
-                  />
-                </div>
-                <div className="p-5">
-                  <div className="flex items-center justify-between text-[11px] text-neutral-400">
-                    <span>{theme.shortLabel}</span>
-                    <span>{p.region}</span>
-                  </div>
-                  <h2 className="font-serif-kr mt-2 text-lg font-medium text-white group-hover:text-neutral-200">
-                    {p.businessName}
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-neutral-400">{theme.description}</p>
-                  <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs font-semibold text-white">
-                    <span>실제 시안 열기</span>
-                    <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                </div>
+                {tab.label}
               </button>
-            );
-          })}
+            ))}
+          </div>
+
+          {/* 13 Flagship & Field Industry Cards with Real Editorial Photography */}
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {visibleProspects.map((p) => {
+              const theme = INDUSTRY_THEMES[p.industry];
+              return (
+                <button
+                  key={p.slug}
+                  type="button"
+                  onClick={() => onOpenDemo(p.slug)}
+                  className="group overflow-hidden border border-white/10 bg-[#14171D] text-left transition hover:border-white/35"
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-900">
+                    <img
+                      src={photoUrl(THUMBNAIL_BY_INDUSTRY[p.industry])}
+                      alt={p.businessName}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <div className="flex items-center justify-between text-[11px] text-neutral-400">
+                      <span>{theme.shortLabel}</span>
+                      <span>{p.region}</span>
+                    </div>
+                    <h2 className="font-serif-kr mt-2 text-lg font-medium text-white group-hover:text-neutral-200">
+                      {p.businessName}
+                    </h2>
+                    <p className="mt-1 text-xs leading-relaxed text-neutral-400">{theme.description}</p>
+                    <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs font-semibold text-white">
+                      <span>실제 시안 열기</span>
+                      <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </section>
 
         {/* Pricing */}

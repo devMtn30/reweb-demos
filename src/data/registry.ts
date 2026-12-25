@@ -12,6 +12,12 @@ const ORDER = [
   'clear-dental',
   'taesan-demolition',
   'hanbit-metal',
+  'hanul-leak',
+  'cheongsol-waste',
+  'baro-cargo',
+  'cooltech-hvac',
+  'geumgang-waterproof',
+  'bitmaru-signage',
 ];
 
 export const CLIENT_PROSPECTS: ProspectConfig[] = Object.values(clientModules)

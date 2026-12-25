@@ -72,12 +72,20 @@ export function App() {
   }, [notice]);
 
   useEffect(() => {
+    const onPopState = () => {
+      setRoute(resolveInitialRoute().route);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
     const descMeta = document.querySelector('meta[name="description"]');
     if (route.view === 'home') {
       document.title = `${agency.agencyName} — 노후 홈페이지 선시안 리뉴얼 외주 팩토리`;
       descMeta?.setAttribute(
         'content',
-        '인테리어·세무·필라테스·학원·치과 5대 고단가 업종 모바일 리뉴얼 라이브 시안과 30초 맞춤 시안 생성기.',
+        '인테리어·세무·필라테스·학원·치과부터 철거·고물상·누수·폐기물·용달·에어컨·방수·간판까지 13개 고단가·현장 업종 모바일 리뉴얼 라이브 시안과 30초 맞춤 시안 생성기.',
       );
     } else if (route.view === 'builder') {
       document.title = `30초 맞춤 시안 생성기 | ${agency.agencyName}`;

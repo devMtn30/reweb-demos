@@ -8,7 +8,7 @@ describe('ReWeb Studio App', () => {
     delete window.__REWEB_INITIAL_ROUTE__;
   });
 
-  it('renders portfolio home with all 7 flagship and field industry demos', () => {
+  it('renders portfolio home with all 13 demos and category filters', () => {
     render(<App />);
     expect(screen.getByText('아틀리에 공간 인테리어')).toBeInTheDocument();
     expect(screen.getByText('세무법인 바른')).toBeInTheDocument();
@@ -17,6 +17,61 @@ describe('ReWeb Studio App', () => {
     expect(screen.getByText('클리어 치과의원')).toBeInTheDocument();
     expect(screen.getByText('태산 직영 철거·원상복구')).toBeInTheDocument();
     expect(screen.getByText('한빛 자원·비철금속')).toBeInTheDocument();
+    expect(screen.getByText('한울 정밀 누수탐지·배관설비')).toBeInTheDocument();
+    expect(screen.getByText('청솔 환경·폐기물 정식처리')).toBeInTheDocument();
+    expect(screen.getByText('바로 용달·기업화물 익스프레스')).toBeInTheDocument();
+    expect(screen.getByText('쿨테크 냉난방·시스템에어컨')).toBeInTheDocument();
+    expect(screen.getByText('금강 방수·외벽 코킹 전문')).toBeInTheDocument();
+    expect(screen.getByText('빛마루 간판·LED 사인 디자인')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: '현장·시공 (8)' }));
+    expect(screen.getByText('한울 정밀 누수탐지·배관설비')).toBeInTheDocument();
+    expect(screen.queryByText('아틀리에 공간 인테리어')).toBeNull();
+
+    fireEvent.click(screen.getByRole('tab', { name: '전문직·매장 (5)' }));
+    expect(screen.getByText('아틀리에 공간 인테리어')).toBeInTheDocument();
+    expect(screen.queryByText('한울 정밀 누수탐지·배관설비')).toBeNull();
+  });
+
+  it('supports interactive widgets across all 6 new field industry templates', () => {
+    render(<App />);
+
+    // 1. Plumbing leak
+    fireEvent.click(screen.getByText('한울 정밀 누수탐지·배관설비').closest('button')!);
+    fireEvent.click(screen.getByRole('button', { name: /보일러 압력 저하/ }));
+    expect(screen.getByText(/난방 분배기 밸브 누수/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '포트폴리오 홈' }));
+
+    // 2. Waste disposal
+    fireEvent.click(screen.getByText('청솔 환경·폐기물 정식처리').closest('button')!);
+    fireEvent.click(screen.getByRole('button', { name: '2.5톤 트럭' }));
+    expect(screen.getByText('60~95만 원 선')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '포트폴리오 홈' }));
+
+    // 3. Moving cargo
+    fireEvent.click(screen.getByText('바로 용달·기업화물 익스프레스').closest('button')!);
+    fireEvent.click(screen.getByRole('tab', { name: '기업화물 · 단품 운송' }));
+    fireEvent.click(screen.getByRole('button', { name: '계단 · 사다리차' }));
+    expect(screen.getByText(/유압 리프트 차량 \+ 2인 안전 운반/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '포트폴리오 홈' }));
+
+    // 4. Aircon HVAC
+    fireEvent.click(screen.getByText('쿨테크 냉난방·시스템에어컨').closest('button')!);
+    fireEvent.click(screen.getByRole('tab', { name: '벽걸이 · 스탠드' }));
+    expect(screen.getByText('투인원 (스탠드+벽걸이)')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '포트폴리오 홈' }));
+
+    // 5. Waterproofing
+    fireEvent.click(screen.getByText('금강 방수·외벽 코킹 전문').closest('button')!);
+    fireEvent.click(screen.getByRole('tab', { name: '외벽 · 창틀 코킹' }));
+    expect(screen.getByText('노후 실리콘 완전 제거')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '포트폴리오 홈' }));
+
+    // 6. Signage
+    fireEvent.click(screen.getByText('빛마루 간판·LED 사인 디자인').closest('button')!);
+    fireEvent.click(screen.getByRole('tab', { name: '티타늄 · 스텐' }));
+    expect(screen.getByText('티타늄 골드 · 헤어라인 사인')).toBeInTheDocument();
+    expect(screen.queryByText('전광 에폭시 / LED 채널')).toBeNull();
   });
 
   it('supports interactive demolition area calculator and scrap-metal category tabs', () => {

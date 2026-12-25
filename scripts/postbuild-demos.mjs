@@ -74,6 +74,18 @@ builderHtml = replaceOrThrow(
 );
 builderHtml = replaceOrThrow(
   builderHtml,
+  /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/s,
+  '<meta property="og:title" content="30초 맞춤 시안 생성기 | ReWeb Studio" />',
+  'builder:og:title',
+);
+builderHtml = replaceOrThrow(
+  builderHtml,
+  /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/s,
+  '<meta property="og:description" content="업체명과 개선 포인트 3가지만 입력하면 즉시 공유 가능한 모바일 리뉴얼 시안 URL과 DM 영업 문구를 생성합니다." />',
+  'builder:og:description',
+);
+builderHtml = replaceOrThrow(
+  builderHtml,
   /<link\s+rel="icon"\s+type="image\/svg\+xml"\s+href="\.\/favicon\.svg"\s*\/?>/s,
   '<link rel="icon" type="image/svg+xml" href="../favicon.svg" />',
   'builder:favicon',
