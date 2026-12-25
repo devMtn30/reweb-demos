@@ -90,7 +90,7 @@ export function PlumbingLeakLayout({ prospect, onOpenConsult }: LayoutProps) {
             <button
               type="button"
               onClick={onOpenConsult}
-              className="bg-[#0284C7] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#0369A1]"
+              className="bg-[#0369A1] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#075985]"
             >
               {prospect.ctaLabel}
             </button>
@@ -176,7 +176,7 @@ export function PlumbingLeakLayout({ prospect, onOpenConsult }: LayoutProps) {
       <section id="diagnose" className="bg-white py-20 text-[#0B2239]">
         <div className="mx-auto max-w-7xl px-5 lg:px-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0284C7]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0369A1]">
               10-Second Check
             </p>
             <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
@@ -197,7 +197,7 @@ export function PlumbingLeakLayout({ prospect, onOpenConsult }: LayoutProps) {
                   className={`flex items-center justify-between border px-5 py-4 text-left text-sm font-extrabold transition ${
                     selected === item.key
                       ? 'border-[#0B2239] bg-[#0B2239] text-white'
-                      : 'border-slate-300 bg-slate-50 text-slate-800 hover:border-[#0284C7]'
+                      : 'border-slate-300 bg-slate-50 text-slate-800 hover:border-[#0369A1]'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -208,12 +208,12 @@ export function PlumbingLeakLayout({ prospect, onOpenConsult }: LayoutProps) {
 
             <div className="flex flex-col justify-between border border-sky-200 bg-[#F0F9FF] p-6 sm:p-8">
               <div className="space-y-4">
-                <span className="inline-block bg-[#0284C7] px-2.5 py-1 text-[11px] font-extrabold text-white">
+                <span className="inline-block bg-[#0369A1] px-2.5 py-1 text-[11px] font-extrabold text-white">
                   진단 가이드 · {current.label}
                 </span>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="border border-sky-200 bg-white p-4">
-                    <p className="text-[11px] font-bold text-[#0284C7]">예상 원인</p>
+                    <p className="text-[11px] font-bold text-[#0369A1]">예상 원인</p>
                     <p className="mt-1 text-xs leading-relaxed text-slate-700">{current.cause}</p>
                   </div>
                   <div className="border border-emerald-200 bg-emerald-50/70 p-4">
@@ -234,7 +234,7 @@ export function PlumbingLeakLayout({ prospect, onOpenConsult }: LayoutProps) {
                 <button
                   type="button"
                   onClick={onOpenConsult}
-                  className="inline-flex flex-1 items-center justify-center gap-2 bg-[#0284C7] px-5 py-3.5 text-sm font-extrabold text-white hover:bg-[#0369A1]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 bg-[#0369A1] px-5 py-3.5 text-sm font-extrabold text-white hover:bg-[#075985]"
                 >
                   <span>이 증상으로 긴급 점검 요청</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -292,7 +292,7 @@ export function PlumbingLeakLayout({ prospect, onOpenConsult }: LayoutProps) {
       {/* Services & Reviews */}
       <section id="services" className="bg-white py-20 text-[#0B2239]">
         <div className="mx-auto max-w-7xl px-5 lg:px-10">
-          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0284C7]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0369A1]">
             Repair Scope
           </p>
           <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">전문 탐지 · 배관 보수 항목</h2>
@@ -300,7 +300,7 @@ export function PlumbingLeakLayout({ prospect, onOpenConsult }: LayoutProps) {
             {prospect.services.map((svc, idx) => (
               <div key={svc.name} className="bg-white p-7">
                 <div className="flex items-baseline justify-between gap-3">
-                  <span className="font-mono text-xs font-bold text-[#0284C7]">0{idx + 1}</span>
+                  <span className="font-mono text-xs font-bold text-[#0369A1]">0{idx + 1}</span>
                   <span className="text-sm font-extrabold text-[#0B2239]">{svc.price}</span>
                 </div>
                 <h3 className="mt-3 text-lg font-extrabold">{svc.name}</h3>
@@ -311,7 +311,7 @@ export function PlumbingLeakLayout({ prospect, onOpenConsult }: LayoutProps) {
 
           <div id="reviews" className="mt-14 grid gap-6 md:grid-cols-2">
             {prospect.reviews.map((rev) => (
-              <blockquote key={rev.author} className="border-l-4 border-[#0284C7] bg-[#F0F9FF] p-6">
+              <blockquote key={rev.author} className="border-l-4 border-[#0369A1] bg-[#F0F9FF] p-6">
                 <p className="text-sm leading-relaxed text-slate-700">“{rev.quote}”</p>
                 <footer className="mt-3 text-xs text-slate-500">
                   <strong className="text-[#0B2239]">{rev.author}</strong> · {rev.role}
@@ -342,7 +342,7 @@ export function PlumbingLeakLayout({ prospect, onOpenConsult }: LayoutProps) {
                 오시는 길
               </a>
             )}
-            <button type="button" onClick={onOpenConsult} className="bg-[#0284C7] px-5 py-2.5 text-xs font-extrabold text-white">
+            <button type="button" onClick={onOpenConsult} className="bg-[#0369A1] px-5 py-2.5 text-xs font-extrabold text-white">
               {prospect.ctaLabel}
             </button>
           </div>
@@ -354,7 +354,7 @@ export function PlumbingLeakLayout({ prospect, onOpenConsult }: LayoutProps) {
           <Phone className="h-4 w-4" />
           <span>24시 긴급 전화</span>
         </a>
-        <button type="button" onClick={onOpenConsult} className="bg-[#0284C7] py-3.5 text-xs font-extrabold text-white">
+        <button type="button" onClick={onOpenConsult} className="bg-[#0369A1] py-3.5 text-xs font-extrabold text-white">
           사진 진단 요청
         </button>
       </div>

@@ -115,9 +115,9 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-6xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
+      <main className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
         {/* Form */}
-        <section className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#111622] p-5">
+        <section className="min-w-0 space-y-4 rounded-2xl border border-white/[0.08] bg-[#111622] p-5">
           <h1 className="text-lg font-extrabold text-white">타깃 업체 정보 입력</h1>
 
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
@@ -249,7 +249,7 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
         </section>
 
         {/* Outreach Script Panel */}
-        <section className="flex flex-col gap-3 rounded-2xl border border-white/[0.08] bg-[#111622] p-5">
+        <section className="flex min-w-0 flex-col gap-3 rounded-2xl border border-white/[0.08] bg-[#111622] p-5">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-lg font-extrabold text-white">맞춤형 한국어 영업 문구</h2>
             <button
@@ -277,11 +277,11 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
             ))}
           </div>
 
-          <pre className="min-h-[280px] flex-1 whitespace-pre-wrap rounded-xl border border-white/[0.08] bg-[#0B1019] p-4 font-sans text-xs leading-relaxed text-slate-200">
+          <pre className="min-h-[280px] max-w-full flex-1 overflow-x-auto whitespace-pre-wrap break-all [overflow-wrap:anywhere] rounded-xl border border-white/[0.08] bg-[#0B1019] p-4 font-sans text-xs leading-relaxed text-slate-200">
             {scripts[scriptTab]}
           </pre>
 
-          <p className="rounded-xl border border-sky-400/20 bg-sky-400/10 p-3 text-[11px] leading-relaxed text-sky-200">
+          <p className="break-words rounded-xl border border-sky-400/20 bg-sky-400/10 p-3 text-[11px] leading-relaxed text-sky-200">
             <strong>카톡/DM 전용 미리보기 카드 팁:</strong> 위 <code className="font-mono">JSON 저장</code> 파일을{' '}
             <code className="font-mono">src/clients/{prospect.slug}.json</code>에 넣고 배포하면
             깔끔한 전용 주소(<code className="font-mono">/demo/{prospect.slug}/</code>)와 업체명 OG 제목이 자동으로 생성됩니다.

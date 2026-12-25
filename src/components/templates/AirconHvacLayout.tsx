@@ -64,23 +64,23 @@ export function AirconHvacLayout({ prospect, onOpenConsult }: LayoutProps) {
       <header className="sticky top-0 z-30 border-b border-sky-200 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 lg:px-10">
           <div className="flex min-w-0 items-center gap-2.5">
-            <Wind className="h-5 w-5 shrink-0 text-[#0284C7]" />
+            <Wind className="h-5 w-5 shrink-0 text-[#0369A1]" />
             <span className="truncate text-base font-extrabold tracking-tight text-[#0C192C] sm:text-lg">
               {prospect.businessName}
             </span>
           </div>
           <nav className="hidden items-center gap-7 text-xs font-semibold text-slate-600 md:flex">
-            <a href="#pricing" className="hover:text-[#0284C7]">기종별 단가</a>
-            <a href="#quality" className="hover:text-[#0284C7]">세척 품질</a>
-            <a href="#cases" className="hover:text-[#0284C7]">시공 사례</a>
-            <a href="#reviews" className="hover:text-[#0284C7]">고객 후기</a>
+            <a href="#pricing" className="hover:text-[#0369A1]">기종별 단가</a>
+            <a href="#quality" className="hover:text-[#0369A1]">세척 품질</a>
+            <a href="#cases" className="hover:text-[#0369A1]">시공 사례</a>
+            <a href="#reviews" className="hover:text-[#0369A1]">고객 후기</a>
           </nav>
           <div className="flex shrink-0 items-center gap-3">
-            <a href={telHref} className="hidden items-center gap-1.5 text-sm font-extrabold tabular-nums text-[#0C192C] hover:text-[#0284C7] lg:inline-flex">
-              <Phone className="h-4 w-4 text-[#0284C7]" />
+            <a href={telHref} className="hidden items-center gap-1.5 text-sm font-extrabold tabular-nums text-[#0C192C] hover:text-[#0369A1] lg:inline-flex">
+              <Phone className="h-4 w-4 text-[#0369A1]" />
               <span>{prospect.phone}</span>
             </a>
-            <button type="button" onClick={onOpenConsult} className="bg-[#0284C7] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#0369A1]">
+            <button type="button" onClick={onOpenConsult} className="bg-[#0369A1] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#075985]">
               {prospect.ctaLabel}
             </button>
           </div>
@@ -91,7 +91,7 @@ export function AirconHvacLayout({ prospect, onOpenConsult }: LayoutProps) {
       <section className="border-b border-sky-200 bg-[#0C192C] text-white">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:py-16">
           <div>
-            <p className="inline-flex items-center gap-2 bg-[#0284C7]/25 px-3 py-1 text-[11px] font-bold text-[#7DD3FC] border border-[#0284C7]/50">
+            <p className="inline-flex items-center gap-2 bg-[#0369A1]/25 px-3 py-1 text-[11px] font-bold text-[#7DD3FC] border border-[#0369A1]/50">
               <Sparkles className="h-3.5 w-3.5" />
               <span>{prospect.heroBadge}</span>
             </p>
@@ -102,7 +102,7 @@ export function AirconHvacLayout({ prospect, onOpenConsult }: LayoutProps) {
               {prospect.heroSubheadline}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <button type="button" onClick={onOpenConsult} className="inline-flex items-center gap-2 bg-[#0284C7] px-6 py-3.5 text-sm font-extrabold text-white hover:bg-[#0369A1]">
+              <button type="button" onClick={onOpenConsult} className="inline-flex items-center gap-2 bg-[#0369A1] px-6 py-3.5 text-sm font-extrabold text-white hover:bg-[#075985]">
                 <span>{prospect.ctaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
@@ -144,7 +144,7 @@ export function AirconHvacLayout({ prospect, onOpenConsult }: LayoutProps) {
         <div className="mx-auto grid max-w-7xl grid-cols-3 divide-x divide-sky-100 px-5 py-8 text-center lg:px-10">
           {prospect.metrics.map((m) => (
             <div key={m.label}>
-              <p className="text-xl font-extrabold tabular-nums text-[#0284C7] sm:text-3xl">{m.value}</p>
+              <p className="text-xl font-extrabold tabular-nums text-[#0369A1] sm:text-3xl">{m.value}</p>
               <p className="mt-1 text-[11px] font-semibold text-slate-600 sm:text-xs">{m.label}</p>
             </div>
           ))}
@@ -153,7 +153,7 @@ export function AirconHvacLayout({ prospect, onOpenConsult }: LayoutProps) {
 
       {/* Interactive 3-Tab Pricing & Step Checklist */}
       <section id="pricing" className="mx-auto max-w-7xl px-5 py-20 lg:px-10">
-        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0284C7]">Service &amp; Pricing</p>
+        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0369A1]">Service &amp; Pricing</p>
         <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">기종별 서비스 · 단가 기준표</h2>
 
         <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="에어컨 기종 선택">
@@ -165,7 +165,7 @@ export function AirconHvacLayout({ prospect, onOpenConsult }: LayoutProps) {
               aria-selected={tab === t.key}
               onClick={() => setTab(t.key)}
               className={`border px-4 py-2.5 text-xs font-extrabold transition sm:text-sm ${
-                tab === t.key ? 'border-[#0C192C] bg-[#0C192C] text-white' : 'border-sky-200 bg-white text-slate-700 hover:border-[#0284C7]'
+                tab === t.key ? 'border-[#0C192C] bg-[#0C192C] text-white' : 'border-sky-200 bg-white text-slate-700 hover:border-[#0369A1]'
               }`}
             >
               {t.label}
@@ -175,11 +175,11 @@ export function AirconHvacLayout({ prospect, onOpenConsult }: LayoutProps) {
 
         <div className="mt-4 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="border border-sky-200 bg-white p-6">
-            <p className="text-xs font-extrabold text-[#0284C7]">기본 작업 체크리스트</p>
+            <p className="text-xs font-extrabold text-[#0369A1]">기본 작업 체크리스트</p>
             <ul className="mt-4 space-y-3">
               {current.steps.map((s, idx) => (
                 <li key={s} className="flex items-start gap-2.5 text-xs font-semibold text-slate-700 sm:text-sm">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center bg-[#E0F2FE] font-mono text-[10px] font-bold text-[#0284C7]">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center bg-[#E0F2FE] font-mono text-[10px] font-bold text-[#0369A1]">
                     {idx + 1}
                   </span>
                   <span>{s}</span>
@@ -196,12 +196,12 @@ export function AirconHvacLayout({ prospect, onOpenConsult }: LayoutProps) {
                     <h3 className="text-sm font-extrabold text-[#0C192C]">{row.item}</h3>
                     <p className="mt-0.5 text-xs text-slate-600">{row.scope}</p>
                   </div>
-                  <span className="shrink-0 text-sm font-extrabold tabular-nums text-[#0284C7]">{row.price}</span>
+                  <span className="shrink-0 text-sm font-extrabold tabular-nums text-[#0369A1]">{row.price}</span>
                 </div>
               ))}
             </div>
             <div className="border-t border-sky-100 bg-[#F4F8FB] p-5">
-              <button type="button" onClick={onOpenConsult} className="flex w-full items-center justify-center gap-2 bg-[#0284C7] py-3.5 text-sm font-extrabold text-white hover:bg-[#0369A1]">
+              <button type="button" onClick={onOpenConsult} className="flex w-full items-center justify-center gap-2 bg-[#0369A1] py-3.5 text-sm font-extrabold text-white hover:bg-[#075985]">
                 <span>{current.label} 일정 · 견적 문의</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
@@ -217,7 +217,7 @@ export function AirconHvacLayout({ prospect, onOpenConsult }: LayoutProps) {
             <img src={photoUrl('hvac-service.webp')} alt="고압 스팀 살균 완료된 열교환기 냉각 핀과 배관" loading="lazy" className="h-full w-full object-cover" />
           </div>
           <div id="cases" className="space-y-5">
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0284C7]">Before &amp; After</p>
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0369A1]">Before &amp; After</p>
             <h2 className="text-2xl font-extrabold sm:text-3xl">눈으로 확인하는 내부 코일 세척 · 정밀 시공</h2>
             <p className="text-sm leading-relaxed text-slate-600">
               겉면 필터만 닦고 끝내지 않습니다. 보이지 않는 열교환기와 드레인 내부까지 세척한 뒤 전·후 사진을 바로 전달드립니다.
@@ -226,11 +226,11 @@ export function AirconHvacLayout({ prospect, onOpenConsult }: LayoutProps) {
               {prospect.portfolio.map((item) => (
                 <div key={item.title} className="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-center">
                   <div>
-                    <span className="font-mono text-[10px] font-bold text-[#0284C7]">{item.tag}</span>
+                    <span className="font-mono text-[10px] font-bold text-[#0369A1]">{item.tag}</span>
                     <h3 className="text-sm font-extrabold text-[#0C192C]">{item.title}</h3>
                     <p className="text-xs text-slate-600">{item.subtitle}</p>
                   </div>
-                  <span className="shrink-0 text-xs font-extrabold text-[#0284C7]">{item.metric}</span>
+                  <span className="shrink-0 text-xs font-extrabold text-[#0369A1]">{item.metric}</span>
                 </div>
               ))}
             </div>
@@ -242,7 +242,7 @@ export function AirconHvacLayout({ prospect, onOpenConsult }: LayoutProps) {
       <section id="reviews" className="mx-auto max-w-7xl px-5 py-20 lg:px-10">
         <div className="grid gap-6 md:grid-cols-2">
           {prospect.reviews.map((rev) => (
-            <blockquote key={rev.author} className="border-l-4 border-[#0284C7] bg-white p-6">
+            <blockquote key={rev.author} className="border-l-4 border-[#0369A1] bg-white p-6">
               <p className="text-sm leading-relaxed text-slate-700">“{rev.quote}”</p>
               <footer className="mt-3 text-xs text-slate-500">
                 <strong className="text-[#0C192C]">{rev.author}</strong> · {rev.role}
@@ -264,17 +264,17 @@ export function AirconHvacLayout({ prospect, onOpenConsult }: LayoutProps) {
           <div className="flex flex-wrap gap-2.5">
             {safeKakaoUrl && <a href={safeKakaoUrl} target="_blank" rel="noopener noreferrer" className="border border-sky-200/30 px-4 py-2.5 text-xs font-bold text-white">카카오 견적</a>}
             {safeMapUrl && <a href={safeMapUrl} target="_blank" rel="noopener noreferrer" className="border border-sky-200/30 px-4 py-2.5 text-xs font-bold text-white">오시는 길</a>}
-            <button type="button" onClick={onOpenConsult} className="bg-[#0284C7] px-5 py-2.5 text-xs font-extrabold text-white">{prospect.ctaLabel}</button>
+            <button type="button" onClick={onOpenConsult} className="bg-[#0369A1] px-5 py-2.5 text-xs font-extrabold text-white">{prospect.ctaLabel}</button>
           </div>
         </div>
       </footer>
 
       <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-sky-200 bg-white md:hidden">
         <a href={telHref} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-extrabold text-[#0C192C]">
-          <Phone className="h-4 w-4 text-[#0284C7]" />
+          <Phone className="h-4 w-4 text-[#0369A1]" />
           <span>전화 예약</span>
         </a>
-        <button type="button" onClick={onOpenConsult} className="bg-[#0284C7] py-3.5 text-xs font-extrabold text-white">세척·설치 견적</button>
+        <button type="button" onClick={onOpenConsult} className="bg-[#0369A1] py-3.5 text-xs font-extrabold text-white">세척·설치 견적</button>
       </div>
     </div>
   );

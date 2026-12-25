@@ -31,10 +31,10 @@ const MODAL_ACCENT: Record<ProspectConfig['industry'], { bg: string; text: strin
   'clinic-b2b': { bg: '#2B6B68', text: '#FFFFFF' },
   demolition: { bg: '#D97706', text: '#FFFFFF' },
   'scrap-metal': { bg: '#B45309', text: '#FFFFFF' },
-  'plumbing-leak': { bg: '#0284C7', text: '#FFFFFF' },
+  'plumbing-leak': { bg: '#0369A1', text: '#FFFFFF' },
   'waste-disposal': { bg: '#15803D', text: '#FFFFFF' },
-  'moving-cargo': { bg: '#EA580C', text: '#FFFFFF' },
-  'aircon-hvac': { bg: '#0284C7', text: '#FFFFFF' },
+  'moving-cargo': { bg: '#C2410C', text: '#FFFFFF' },
+  'aircon-hvac': { bg: '#0369A1', text: '#FFFFFF' },
   'waterproofing-exterior': { bg: '#047857', text: '#FFFFFF' },
   'signage-exterior': { bg: '#F59E0B', text: '#111113' },
 };

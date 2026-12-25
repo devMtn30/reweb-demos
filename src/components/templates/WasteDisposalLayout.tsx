@@ -121,7 +121,7 @@ export function WasteDisposalLayout({ prospect, onOpenConsult }: LayoutProps) {
               <button
                 type="button"
                 onClick={onOpenConsult}
-                className="inline-flex items-center gap-2 bg-[#D97706] px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#B45309]"
+                className="inline-flex items-center gap-2 bg-[#B45309] px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#92400E]"
               >
                 <span>{prospect.ctaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -227,7 +227,7 @@ export function WasteDisposalLayout({ prospect, onOpenConsult }: LayoutProps) {
               </div>
               <div>
                 <p className="text-stone-500">참고 비용</p>
-                <p className="mt-1 font-extrabold text-[#D97706]">{current.priceRange}</p>
+                <p className="mt-1 font-extrabold text-[#B45309]">{current.priceRange}</p>
               </div>
             </div>
           </div>
@@ -276,7 +276,7 @@ export function WasteDisposalLayout({ prospect, onOpenConsult }: LayoutProps) {
                     <h3 className="text-sm font-extrabold text-[#14261C]">{item.title}</h3>
                     <p className="text-xs text-stone-600">{item.subtitle}</p>
                   </div>
-                  <span className="shrink-0 text-xs font-extrabold text-[#D97706]">{item.metric}</span>
+                  <span className="shrink-0 text-xs font-extrabold text-[#B45309]">{item.metric}</span>
                 </div>
               ))}
             </div>
@@ -333,7 +333,7 @@ export function WasteDisposalLayout({ prospect, onOpenConsult }: LayoutProps) {
                 집하장 위치
               </a>
             )}
-            <button type="button" onClick={onOpenConsult} className="bg-[#D97706] px-5 py-2.5 text-xs font-extrabold text-white">
+            <button type="button" onClick={onOpenConsult} className="bg-[#B45309] px-5 py-2.5 text-xs font-extrabold text-white">
               {prospect.ctaLabel}
             </button>
           </div>

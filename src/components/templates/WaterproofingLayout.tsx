@@ -114,7 +114,7 @@ export function WaterproofingLayout({ prospect, onOpenConsult }: LayoutProps) {
             {prospect.heroSubheadline}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <button type="button" onClick={onOpenConsult} className="inline-flex items-center gap-2 bg-[#D97706] px-6 py-3.5 text-sm font-extrabold text-white hover:bg-[#B45309]">
+            <button type="button" onClick={onOpenConsult} className="inline-flex items-center gap-2 bg-[#B45309] px-6 py-3.5 text-sm font-extrabold text-white hover:bg-[#92400E]">
               <span>{prospect.ctaLabel}</span>
               <ArrowUpRight className="h-4 w-4" />
             </button>
@@ -231,7 +231,7 @@ export function WaterproofingLayout({ prospect, onOpenConsult }: LayoutProps) {
                     <h3 className="text-sm font-extrabold text-[#1C1917]">{item.title}</h3>
                     <p className="text-xs text-stone-600">{item.subtitle}</p>
                   </div>
-                  <span className="shrink-0 text-xs font-extrabold text-[#D97706]">{item.metric}</span>
+                  <span className="shrink-0 text-xs font-extrabold text-[#B45309]">{item.metric}</span>
                 </div>
               ))}
             </div>

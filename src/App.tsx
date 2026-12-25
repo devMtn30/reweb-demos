@@ -18,7 +18,7 @@ function getBasePath(): string {
   return base.endsWith('/') ? base : `${base}/`;
 }
 
-function resolveInitialRoute(): { route: AppRoute; notice?: string } {
+function resolveRoute(allowInitialHint: boolean): { route: AppRoute; notice?: string } {
   const fallback = getFallbackProspect();
 
   if (window.location.hash && window.location.hash.includes('preview=')) {
@@ -38,7 +38,7 @@ function resolveInitialRoute(): { route: AppRoute; notice?: string } {
     return { route: { view: 'demo', slug: queryDemo } };
   }
 
-  if (window.__REWEB_INITIAL_ROUTE__) {
+  if (allowInitialHint && window.__REWEB_INITIAL_ROUTE__) {
     const init = window.__REWEB_INITIAL_ROUTE__;
     if (init.view === 'builder') return { route: { view: 'builder' } };
     if (init.view === 'demo' && getProspectBySlug(init.slug)) {
@@ -61,7 +61,7 @@ function resolveInitialRoute(): { route: AppRoute; notice?: string } {
 
 export function App() {
   const agency = getAgencyConfig();
-  const [bootstrap] = useState(() => resolveInitialRoute());
+  const [bootstrap] = useState(() => resolveRoute(true));
   const [route, setRoute] = useState<AppRoute>(bootstrap.route);
   const [notice, setNotice] = useState<string>(bootstrap.notice || '');
 
@@ -73,7 +73,21 @@ export function App() {
 
   useEffect(() => {
     const onPopState = () => {
-      setRoute(resolveInitialRoute().route);
+      setRoute((prev) => {
+        const hash = window.location.hash;
+        const pathname = window.location.pathname;
+        const basePath = getBasePath();
+        const onBasePath = pathname === basePath || `${pathname}/` === basePath;
+        if (
+          prev.view === 'preview' &&
+          onBasePath &&
+          hash.length > 1 &&
+          !hash.includes('preview=')
+        ) {
+          return prev;
+        }
+        return resolveRoute(false).route;
+      });
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);

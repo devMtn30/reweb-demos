@@ -78,7 +78,7 @@ export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0F172A]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 lg:px-10">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="h-5 w-1.5 shrink-0 bg-[#EA580C]" />
+            <span className="h-5 w-1.5 shrink-0 bg-[#C2410C]" />
             <span className="truncate text-base font-extrabold tracking-tight text-white sm:text-lg">
               {prospect.businessName}
             </span>
@@ -100,7 +100,7 @@ export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
             <button
               type="button"
               onClick={onOpenConsult}
-              className="bg-[#EA580C] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#C2410C]"
+              className="bg-[#C2410C] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#9A3412]"
             >
               {prospect.ctaLabel}
             </button>
@@ -131,7 +131,7 @@ export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
             <button
               type="button"
               onClick={onOpenConsult}
-              className="inline-flex items-center gap-2 bg-[#EA580C] px-6 py-3.5 text-sm font-extrabold text-white hover:bg-[#C2410C]"
+              className="inline-flex items-center gap-2 bg-[#C2410C] px-6 py-3.5 text-sm font-extrabold text-white hover:bg-[#9A3412]"
             >
               <span>{prospect.ctaLabel}</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -185,7 +185,7 @@ export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
         <div className="mx-auto max-w-7xl px-5 lg:px-10">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#EA580C]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#C2410C]">
                 Smart Dispatch
               </p>
               <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
@@ -208,7 +208,7 @@ export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
                 aria-pressed={!hasElevator}
                 onClick={() => setHasElevator(false)}
                 className={`px-3.5 py-2 text-xs font-extrabold transition ${
-                  !hasElevator ? 'bg-[#EA580C] text-white' : 'text-slate-600'
+                  !hasElevator ? 'bg-[#C2410C] text-white' : 'text-slate-600'
                 }`}
               >
                 계단 · 사다리차
@@ -227,7 +227,7 @@ export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
                 className={`border px-4 py-3.5 text-sm font-extrabold transition ${
                   moveType === m.key
                     ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                    : 'border-slate-300 bg-slate-50 text-slate-700 hover:border-[#EA580C]'
+                    : 'border-slate-300 bg-slate-50 text-slate-700 hover:border-[#C2410C]'
                 }`}
               >
                 {m.label}
@@ -245,7 +245,7 @@ export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
               <p className="text-sm text-slate-700">
                 <strong>기본 포함:</strong> {detail.included}
               </p>
-              <p className="text-sm font-semibold text-[#EA580C]">{detail.billing}</p>
+              <p className="text-sm font-semibold text-[#C2410C]">{detail.billing}</p>
             </div>
             <div className="flex flex-col justify-between bg-[#0F172A] p-6 text-white">
               <p className="text-xs leading-relaxed text-slate-300">
@@ -254,7 +254,7 @@ export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
               <button
                 type="button"
                 onClick={onOpenConsult}
-                className="mt-5 flex w-full items-center justify-center gap-2 bg-[#EA580C] py-3.5 text-sm font-extrabold text-white hover:bg-[#C2410C]"
+                className="mt-5 flex w-full items-center justify-center gap-2 bg-[#C2410C] py-3.5 text-sm font-extrabold text-white hover:bg-[#9A3412]"
               >
                 <span>이 조건으로 배차 요금 확인</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -304,13 +304,13 @@ export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
       {/* Services & Reviews */}
       <section id="services" className="bg-white py-20 text-[#0F172A]">
         <div className="mx-auto max-w-7xl px-5 lg:px-10">
-          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#EA580C]">Services</p>
+          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#C2410C]">Services</p>
           <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">운송 · 이전 전문 항목</h2>
           <div className="mt-8 grid gap-px border border-slate-200 bg-slate-200 md:grid-cols-2">
             {prospect.services.map((svc, idx) => (
               <div key={svc.name} className="bg-white p-7">
                 <div className="flex items-baseline justify-between gap-3">
-                  <span className="font-mono text-xs font-bold text-[#EA580C]">0{idx + 1}</span>
+                  <span className="font-mono text-xs font-bold text-[#C2410C]">0{idx + 1}</span>
                   <span className="text-sm font-extrabold text-[#0F172A]">{svc.price}</span>
                 </div>
                 <h3 className="mt-3 text-lg font-extrabold">{svc.name}</h3>
@@ -321,7 +321,7 @@ export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
 
           <div id="reviews" className="mt-14 grid gap-6 md:grid-cols-2">
             {prospect.reviews.map((rev) => (
-              <blockquote key={rev.author} className="border-l-4 border-[#EA580C] bg-slate-50 p-6">
+              <blockquote key={rev.author} className="border-l-4 border-[#C2410C] bg-slate-50 p-6">
                 <p className="text-sm leading-relaxed text-slate-700">“{rev.quote}”</p>
                 <footer className="mt-3 text-xs text-slate-500">
                   <strong className="text-[#0F172A]">{rev.author}</strong> · {rev.role}
@@ -352,7 +352,7 @@ export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
                 배차센터 위치
               </a>
             )}
-            <button type="button" onClick={onOpenConsult} className="bg-[#EA580C] px-5 py-2.5 text-xs font-extrabold text-white">
+            <button type="button" onClick={onOpenConsult} className="bg-[#C2410C] px-5 py-2.5 text-xs font-extrabold text-white">
               {prospect.ctaLabel}
             </button>
           </div>
@@ -364,7 +364,7 @@ export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
           <Phone className="h-4 w-4" />
           <span>즉시 배차 전화</span>
         </a>
-        <button type="button" onClick={onOpenConsult} className="bg-[#EA580C] py-3.5 text-xs font-extrabold text-white">
+        <button type="button" onClick={onOpenConsult} className="bg-[#C2410C] py-3.5 text-xs font-extrabold text-white">
           확정 요금 문의
         </button>
       </div>

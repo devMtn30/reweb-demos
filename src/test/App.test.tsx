@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../App';
 
@@ -138,5 +138,58 @@ describe('ReWeb Studio App', () => {
     fireEvent.click(screen.getByRole('button', { name: '무료 상담 접수하기' }));
 
     expect(await screen.findByText('상담 신청 시연 완료!')).toBeInTheDocument();
+  });
+
+  it('ignores prerendered __REWEB_INITIAL_ROUTE__ on popstate back/forward navigation', () => {
+    window.__REWEB_INITIAL_ROUTE__ = { view: 'demo', slug: 'hanul-leak' };
+    window.history.replaceState(null, '', '/demo/hanul-leak/');
+
+    render(<App />);
+    expect(screen.getAllByText('한울 정밀 누수탐지·배관설비').length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByRole('button', { name: '포트폴리오 홈' }));
+    expect(screen.getByText('청솔 환경·폐기물 정식처리')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText('청솔 환경·폐기물 정식처리').closest('button')!);
+    expect(screen.getByText('적재 톤수별 차량 매칭 계산기')).toBeInTheDocument();
+
+    // Simulate browser back to /
+    act(() => {
+      window.history.replaceState(null, '', '/');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    expect(screen.getByText('아틀리에 공간 인테리어')).toBeInTheDocument();
+    expect(screen.queryByText('증상별 10초 자가진단 & 보험 안내')).toBeNull();
+
+    // Simulate browser back to /demo/hanul-leak/
+    act(() => {
+      window.history.replaceState(null, '', '/demo/hanul-leak/');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    expect(screen.getByText('증상별 10초 자가진단 & 보험 안내')).toBeInTheDocument();
+  });
+
+  it('preserves #preview= custom preview when clicking section anchors', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: '30초 시안 생성기' }));
+    fireEvent.change(screen.getByLabelText('업체명'), { target: { value: '테스트 누수 랩' } });
+    fireEvent.click(screen.getByRole('button', { name: '미리보기 열기' }));
+
+    expect(screen.getAllByText(/테스트 누수 랩/).length).toBeGreaterThan(0);
+
+    // Simulate in-page section anchor click (#diagnose) triggering popstate
+    act(() => {
+      window.history.pushState(null, '', '/#diagnose');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    expect(screen.getAllByText(/테스트 누수 랩/).length).toBeGreaterThan(0);
+    expect(screen.queryByText('30초 맞춤 시안 & 영업 문구 생성기')).toBeNull();
+
+    // Simulate browser back to /builder/
+    act(() => {
+      window.history.replaceState(null, '', '/builder/');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    expect(screen.getByText('30초 맞춤 시안 & 영업 문구 생성기')).toBeInTheDocument();
   });
 });
