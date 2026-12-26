@@ -2,6 +2,7 @@ import { Phone } from 'lucide-react';
 import { sanitizeExternalUrl } from '../../config/agency';
 import { photoUrl } from '../../lib/photos';
 import type { ProspectConfig } from '../../types/prospect';
+import { PhoneAction } from '../PhoneAction';
 
 interface LayoutProps {
   prospect: ProspectConfig;
@@ -9,7 +10,6 @@ interface LayoutProps {
 }
 
 export function PilatesLayout({ prospect, onOpenConsult }: LayoutProps) {
-  const telHref = `tel:${prospect.phone.replace(/[^0-9+]/g, '')}`;
   const safeMapUrl = sanitizeExternalUrl(prospect.naverMapUrl);
   const safeKakaoUrl = sanitizeExternalUrl(prospect.kakaoUrl);
 
@@ -56,12 +56,13 @@ export function PilatesLayout({ prospect, onOpenConsult }: LayoutProps) {
           >
             {prospect.ctaLabel}
           </button>
-          <a
-            href={telHref}
+          <PhoneAction
+            phone={prospect.phone}
+            onFallback={onOpenConsult}
             className="rounded-full border border-[#C9C0B1] px-6 py-3 text-xs font-medium text-[#24201C] transition hover:border-[#24201C]"
           >
             {prospect.phone}
-          </a>
+          </PhoneAction>
         </div>
 
         <div className="mt-12 aspect-[16/9] overflow-hidden bg-[#E7E0D4]">
@@ -210,10 +211,10 @@ export function PilatesLayout({ prospect, onOpenConsult }: LayoutProps) {
 
       {/* Mobile Sticky Bottom Bar */}
       <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-[#E3DCCF] bg-[#F7F4EE]/95 backdrop-blur md:hidden">
-        <a href={telHref} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-medium text-[#24201C]">
+        <PhoneAction phone={prospect.phone} onFallback={onOpenConsult} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-medium text-[#24201C]">
           <Phone className="h-3.5 w-3.5" />
           <span>전화 문의</span>
-        </a>
+        </PhoneAction>
         <button type="button" onClick={onOpenConsult} className="bg-[#24201C] py-3.5 text-xs font-medium text-[#F7F4EE]">
           {prospect.ctaLabel}
         </button>

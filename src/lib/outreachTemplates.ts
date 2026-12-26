@@ -11,6 +11,8 @@ export interface AdAuditOptions {
 
 export interface OutreachBundle {
   adCostSaving: string;
+  adCostPhoneSms: string;
+  adCostFollowUp: string;
   naverMessenger: string;
   phoneThenSms: string;
   instagramDm: string;
@@ -65,6 +67,29 @@ ${previewUrl}
 
 1분만 둘러보시고, 현재 광고비에서 실제로 얼마나 줄일 수 있는지 무료 진단만 가볍게 받아보시겠어요?
 5분 무료 진단 후 실제 절감 여지가 확인되지 않으면 진행하지 않으셔도 됩니다 (진단 비용 0원).`;
+
+  const adCostPhoneSms = `[15초 육성 통화 멘트 — 사전 수신 동의 확보]
+"사장님 안녕하세요, 네이버에서 '${keyword}' 광고 보고 연락드렸습니다.
+현재 노출 중인 구간이 단가가 가장 비싼 편이라, 저희 자체 저단가 노출 구조 전환으로 월 광고비를 줄일 여지가 있는지 먼저 시뮬레이션해 봤습니다.
+전환형 모바일 시안 링크만 문자로 한 통 보내드려도 될까요? (필요 없으시면 안 하셔도 됩니다.)"
+
+----------------------------------------
+
+[구두 동의 직후 발송 문자(LMS)]
+안녕하세요, ${name} 대표님! 방금 통화드린 ${agency.agencyName}입니다.
+"${keyword}" 상단 광고 기준, 월 ${spend}만 원대 안팎에서 약 ${minPct}~${maxPct}% (월 약 ${savedLow}~${savedHigh}만 원 / 재구성 시 월 ${afterLow}~${afterHigh}만 원대 수준) 절감 여지가 보이는 구조로 확인되었습니다.
+
+▶ 전용 모바일 전환 시안 바로 보기
+${previewUrl}
+
+- 저희 자체 저단가 노출 구조 전환 방식으로 불필요한 클릭비 누수를 줄이고 문의 전환 동선을 개선합니다.
+- 5분 무료 진단 후 실제 절감 여지가 확인되지 않으면 진행하지 않으셔도 됩니다 (진단 비용 0원).
+편하실 때 확인하시고 편하게 회신 주세요!`;
+
+  const adCostFollowUp = `안녕하세요, ${name} 대표님! 3일 전 "${keyword}" 광고비 절감 진단과 함께 공유드린 전용 모바일 시안 혹시 보셨을까요?
+월 ${spend}만 원대 기준 약 ${minPct}~${maxPct}% (월 약 ${savedLow}~${savedHigh}만 원) 절감 여지가 있는지 저희 자체 방식으로 5분만 함께 점검해 보실 수 있습니다.
+실제 절감 여지가 확인되지 않으면 비용은 0원이니, 편하실 때 짧게 답장 주세요 :)
+${previewUrl}`;
 
   const naverMessenger = `안녕하세요, ${name} 대표님!
 네이버에서 "${keyword}" 검색 화면을 보다가 바로 쓰실 수 있는 모바일 홈페이지 시안과 파워링크 노출 예시를 먼저 만들어 보았습니다.
@@ -141,6 +166,8 @@ ${previewUrl}`;
 
   return {
     adCostSaving,
+    adCostPhoneSms,
+    adCostFollowUp,
     naverMessenger,
     phoneThenSms,
     instagramDm,

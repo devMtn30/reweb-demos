@@ -2,6 +2,7 @@ import { ArrowUpRight, Phone } from 'lucide-react';
 import { sanitizeExternalUrl } from '../../config/agency';
 import { photoUrl } from '../../lib/photos';
 import type { ProspectConfig } from '../../types/prospect';
+import { PhoneAction } from '../PhoneAction';
 
 interface LayoutProps {
   prospect: ProspectConfig;
@@ -9,7 +10,6 @@ interface LayoutProps {
 }
 
 export function ClinicLayout({ prospect, onOpenConsult }: LayoutProps) {
-  const telHref = `tel:${prospect.phone.replace(/[^0-9+]/g, '')}`;
   const safeMapUrl = sanitizeExternalUrl(prospect.naverMapUrl);
   const safeKakaoUrl = sanitizeExternalUrl(prospect.kakaoUrl);
 
@@ -67,13 +67,14 @@ export function ClinicLayout({ prospect, onOpenConsult }: LayoutProps) {
               <span>{prospect.ctaLabel}</span>
               <ArrowUpRight className="h-4 w-4" />
             </button>
-            <a
-              href={telHref}
+            <PhoneAction
+              phone={prospect.phone}
+              onFallback={onOpenConsult}
               className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-black/20 px-5 py-3 text-xs font-medium text-white backdrop-blur-sm"
             >
               <Phone className="h-3.5 w-3.5" />
               <span>{prospect.phone}</span>
-            </a>
+            </PhoneAction>
           </div>
         </div>
       </section>
@@ -214,10 +215,10 @@ export function ClinicLayout({ prospect, onOpenConsult }: LayoutProps) {
 
       {/* Mobile Sticky Bottom Bar */}
       <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-slate-200 bg-white md:hidden">
-        <a href={telHref} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-semibold text-[#1A2328]">
+        <PhoneAction phone={prospect.phone} onFallback={onOpenConsult} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-semibold text-[#1A2328]">
           <Phone className="h-3.5 w-3.5 text-[#2B6B68]" />
           <span>전화 예약</span>
-        </a>
+        </PhoneAction>
         <button type="button" onClick={onOpenConsult} className="bg-[#2B6B68] py-3.5 text-xs font-semibold text-white">
           진료 상담 신청
         </button>

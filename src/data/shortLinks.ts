@@ -5,10 +5,14 @@ import rawShortLinks from './shortLinks.json';
 import { sanitizeProspectConfig } from '../lib/previewCodec';
 import type { IndustryKey, ProspectConfig } from '../types/prospect';
 
+export type OutreachTrack = 'track1' | 'track2';
+
 export interface ShortLinkEntry {
   industry: IndustryKey;
   businessName: string;
   region: string;
+  track?: OutreachTrack;
+  isSample?: boolean;
   phone?: string;
   kakaoUrl?: string;
   naverMapUrl?: string;
@@ -124,6 +128,8 @@ export function formatShortLinkSnippet(code: string, entry: ShortLinkEntry): str
     businessName: entry.businessName.trim(),
     region: entry.region.trim(),
   };
+  if (entry.track) clean.track = entry.track;
+  if (entry.isSample) clean.isSample = true;
   if (entry.phone?.trim()) clean.phone = entry.phone.trim();
   const kakao = sanitizeWebUrl(entry.kakaoUrl);
   if (kakao) clean.kakaoUrl = kakao;

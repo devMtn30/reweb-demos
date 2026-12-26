@@ -2,6 +2,7 @@ import { ArrowUpRight, Phone } from 'lucide-react';
 import { sanitizeExternalUrl } from '../../config/agency';
 import { photoUrl } from '../../lib/photos';
 import type { ProspectConfig } from '../../types/prospect';
+import { PhoneAction } from '../PhoneAction';
 
 interface LayoutProps {
   prospect: ProspectConfig;
@@ -9,7 +10,6 @@ interface LayoutProps {
 }
 
 export function TaxLegalLayout({ prospect, onOpenConsult }: LayoutProps) {
-  const telHref = `tel:${prospect.phone.replace(/[^0-9+]/g, '')}`;
   const safeMapUrl = sanitizeExternalUrl(prospect.naverMapUrl);
 
   return (
@@ -30,9 +30,9 @@ export function TaxLegalLayout({ prospect, onOpenConsult }: LayoutProps) {
             <a href="#contact" className="hover:text-[#0F1D36]">오시는 길</a>
           </nav>
           <div className="flex shrink-0 items-center gap-3">
-            <a href={telHref} className="hidden text-xs font-semibold text-slate-700 lg:inline-block">
+            <PhoneAction phone={prospect.phone} onFallback={onOpenConsult} className="hidden text-xs font-semibold text-slate-700 lg:inline-block">
               {prospect.phone}
-            </a>
+            </PhoneAction>
             <button
               type="button"
               onClick={onOpenConsult}
@@ -66,13 +66,14 @@ export function TaxLegalLayout({ prospect, onOpenConsult }: LayoutProps) {
                 <span>{prospect.ctaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
-              <a
-                href={telHref}
+              <PhoneAction
+                phone={prospect.phone}
+                onFallback={onOpenConsult}
                 className="inline-flex items-center gap-2 border border-slate-300 bg-white px-5 py-3.5 text-xs font-semibold text-[#0F1D36] transition hover:border-[#0F1D36]"
               >
                 <Phone className="h-3.5 w-3.5 text-[#9A7B4F]" />
                 <span>직통 전화 상담</span>
-              </a>
+              </PhoneAction>
             </div>
             <div className="mt-10 grid grid-cols-3 gap-6 border-t border-slate-200 pt-6">
               {prospect.metrics.map((m) => (
@@ -234,10 +235,10 @@ export function TaxLegalLayout({ prospect, onOpenConsult }: LayoutProps) {
 
       {/* Mobile Sticky Bottom Bar */}
       <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-slate-200 bg-white md:hidden">
-        <a href={telHref} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-bold text-[#0F1D36]">
+        <PhoneAction phone={prospect.phone} onFallback={onOpenConsult} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-bold text-[#0F1D36]">
           <Phone className="h-3.5 w-3.5 text-[#9A7B4F]" />
           <span>전화 상담</span>
-        </a>
+        </PhoneAction>
         <button type="button" onClick={onOpenConsult} className="bg-[#0F1D36] py-3.5 text-xs font-bold text-white">
           {prospect.ctaLabel}
         </button>

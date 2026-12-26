@@ -3,6 +3,7 @@ import { ArrowUpRight, CheckCircle2, FileCheck2, Lock, Phone, Truck } from 'luci
 import { sanitizeExternalUrl } from '../../config/agency';
 import { photoUrl } from '../../lib/photos';
 import type { ProspectConfig } from '../../types/prospect';
+import { PhoneAction } from '../PhoneAction';
 
 interface LayoutProps {
   prospect: ProspectConfig;
@@ -62,7 +63,6 @@ const TONNAGE_SPECS: TonnageSpec[] = [
 
 export function WasteDisposalLayout({ prospect, onOpenConsult }: LayoutProps) {
   const [tonnage, setTonnage] = useState<TonnageKey>('1t');
-  const telHref = `tel:${prospect.phone.replace(/[^0-9+]/g, '')}`;
   const safeMapUrl = sanitizeExternalUrl(prospect.naverMapUrl);
   const safeKakaoUrl = sanitizeExternalUrl(prospect.kakaoUrl);
   const current = TONNAGE_SPECS.find((t) => t.key === tonnage) ?? TONNAGE_SPECS[1]!;
@@ -85,13 +85,14 @@ export function WasteDisposalLayout({ prospect, onOpenConsult }: LayoutProps) {
             <a href="#reviews" className="hover:text-[#15803D]">고객 후기</a>
           </nav>
           <div className="flex shrink-0 items-center gap-3">
-            <a
-              href={telHref}
+            <PhoneAction
+              phone={prospect.phone}
+              onFallback={onOpenConsult}
               className="hidden items-center gap-1.5 text-sm font-extrabold tabular-nums text-[#14261C] hover:text-[#15803D] lg:inline-flex"
             >
               <Phone className="h-4 w-4 text-[#15803D]" />
               <span>{prospect.phone}</span>
-            </a>
+            </PhoneAction>
             <button
               type="button"
               onClick={onOpenConsult}
@@ -126,13 +127,14 @@ export function WasteDisposalLayout({ prospect, onOpenConsult }: LayoutProps) {
                 <span>{prospect.ctaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
-              <a
-                href={telHref}
+              <PhoneAction
+                phone={prospect.phone}
+                onFallback={onOpenConsult}
                 className="inline-flex items-center gap-2 border border-white/35 bg-white/5 px-5 py-3.5 text-sm font-extrabold tabular-nums text-white hover:border-white"
               >
                 <Phone className="h-4 w-4 text-[#86EFAC]" />
                 <span>{prospect.phone}</span>
-              </a>
+              </PhoneAction>
             </div>
             <p className="mt-4 text-xs text-emerald-100/70">
               {prospect.region} · {prospect.hours}
@@ -341,10 +343,10 @@ export function WasteDisposalLayout({ prospect, onOpenConsult }: LayoutProps) {
       </footer>
 
       <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-stone-300 bg-white md:hidden">
-        <a href={telHref} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-extrabold text-[#14261C]">
+        <PhoneAction phone={prospect.phone} onFallback={onOpenConsult} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-extrabold text-[#14261C]">
           <Phone className="h-4 w-4 text-[#15803D]" />
           <span>직통 전화 견적</span>
-        </a>
+        </PhoneAction>
         <button type="button" onClick={onOpenConsult} className="bg-[#15803D] py-3.5 text-xs font-extrabold text-white">
           사진 1장 견적
         </button>

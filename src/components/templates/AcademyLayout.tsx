@@ -2,6 +2,7 @@ import { ArrowUpRight, Phone } from 'lucide-react';
 import { sanitizeExternalUrl } from '../../config/agency';
 import { photoUrl } from '../../lib/photos';
 import type { ProspectConfig } from '../../types/prospect';
+import { PhoneAction } from '../PhoneAction';
 
 interface LayoutProps {
   prospect: ProspectConfig;
@@ -9,7 +10,6 @@ interface LayoutProps {
 }
 
 export function AcademyLayout({ prospect, onOpenConsult }: LayoutProps) {
-  const telHref = `tel:${prospect.phone.replace(/[^0-9+]/g, '')}`;
   const safeMapUrl = sanitizeExternalUrl(prospect.naverMapUrl);
 
   return (
@@ -60,13 +60,14 @@ export function AcademyLayout({ prospect, onOpenConsult }: LayoutProps) {
                 <span>{prospect.ctaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
-              <a
-                href={telHref}
+              <PhoneAction
+                phone={prospect.phone}
+                onFallback={onOpenConsult}
                 className="inline-flex items-center gap-1.5 border border-slate-300 px-5 py-3 text-xs font-bold text-slate-800 hover:border-[#1E3A5F]"
               >
                 <Phone className="h-3.5 w-3.5 text-[#1E3A5F]" />
                 <span>{prospect.phone}</span>
-              </a>
+              </PhoneAction>
             </div>
           </div>
         </div>
@@ -190,10 +191,14 @@ export function AcademyLayout({ prospect, onOpenConsult }: LayoutProps) {
 
       {/* Mobile Sticky Bottom Bar */}
       <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-slate-200 bg-white md:hidden">
-        <a href={telHref} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-bold text-[#1E3A5F]">
+        <PhoneAction
+          phone={prospect.phone}
+          onFallback={onOpenConsult}
+          className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-bold text-[#1E3A5F]"
+        >
           <Phone className="h-3.5 w-3.5" />
           <span>전화 상담</span>
-        </a>
+        </PhoneAction>
         <button type="button" onClick={onOpenConsult} className="bg-[#1E3A5F] py-3.5 text-xs font-bold text-white">
           레벨테스트 신청
         </button>

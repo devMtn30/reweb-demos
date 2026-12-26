@@ -4,7 +4,7 @@ import { getFallbackProspect, getProspectBySlug } from '../data/registry';
 import { generateOutreachBundle } from '../lib/outreachTemplates';
 
 describe('generateOutreachBundle', () => {
-  it('generates all 7 personalized Korean scripts with honest Naver Powerlink guidance', () => {
+  it('generates all 9 personalized Korean scripts across Track 1 and Track 2 with know-how hidden', () => {
     const prospect = getFallbackProspect();
     const previewUrl = 'https://devmtn30.github.io/reweb-demos/in8zyiil';
     const bundle = generateOutreachBundle(prospect, previewUrl, getAgencyConfig(), {
@@ -16,6 +16,8 @@ describe('generateOutreachBundle', () => {
 
     for (const script of [
       bundle.adCostSaving,
+      bundle.adCostPhoneSms,
+      bundle.adCostFollowUp,
       bundle.naverMessenger,
       bundle.phoneThenSms,
       bundle.instagramDm,
@@ -29,19 +31,28 @@ describe('generateOutreachBundle', () => {
       expect(script).not.toContain('무조건 보장');
     }
 
-    // Know-how hiding & computed savings range checks for existing-advertiser pitch
-    expect(bundle.adCostSaving).toContain('마포 인테리어');
-    expect(bundle.adCostSaving).toContain('월 150만 원대');
-    expect(bundle.adCostSaving).toContain('40~70%');
-    expect(bundle.adCostSaving).toContain('월 약 60~105만 원');
+    // All 3 Track 2 scripts must strictly hide know-how mechanics
+    for (const track2Script of [
+      bundle.adCostSaving,
+      bundle.adCostPhoneSms,
+      bundle.adCostFollowUp,
+    ]) {
+      expect(track2Script).toContain('마포 인테리어');
+      expect(track2Script).toContain('월 150만 원대');
+      expect(track2Script).toContain('40~70%');
+      expect(track2Script).toContain('월 약 60~105만 원');
+      expect(track2Script).not.toContain('브랜드 콘텐츠');
+      expect(track2Script).not.toContain('파워컨텐츠');
+      expect(track2Script).not.toContain('플레이스');
+      expect(track2Script).not.toContain('블로그');
+      expect(track2Script).not.toContain('세부 키워드');
+    }
+
     expect(bundle.adCostSaving).toContain('월 45~90만 원대');
     expect(bundle.adCostSaving).toContain('저희 자체 저단가 노출 구조 전환 방식');
     expect(bundle.adCostSaving).toContain('진단 비용 0원');
-    expect(bundle.adCostSaving).not.toContain('브랜드 콘텐츠');
-    expect(bundle.adCostSaving).not.toContain('파워컨텐츠');
-    expect(bundle.adCostSaving).not.toContain('플레이스');
-    expect(bundle.adCostSaving).not.toContain('블로그');
-    expect(bundle.adCostSaving).not.toContain('세부 키워드');
+    expect(bundle.adCostPhoneSms).toContain('15초 육성 통화 멘트');
+    expect(bundle.adCostFollowUp).toContain('3일 전');
 
     expect(bundle.naverMessenger).toContain('5%');
     expect(bundle.phoneThenSms).toContain('5%');

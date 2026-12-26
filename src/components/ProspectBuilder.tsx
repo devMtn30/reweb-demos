@@ -7,6 +7,7 @@ import {
   formatShortLinkSnippet,
   hasShortLink,
   REGISTERED_SHORT_LINKS,
+  type OutreachTrack,
 } from '../data/shortLinks';
 import { generateOutreachBundle } from '../lib/outreachTemplates';
 import { encodeCompactPreview } from '../lib/previewCodec';
@@ -24,6 +25,8 @@ type SavingPreset = '40-60' | '40-70' | '50-70';
 
 type ScriptTab =
   | 'adCostSaving'
+  | 'adCostPhoneSms'
+  | 'adCostFollowUp'
   | 'naverMessenger'
   | 'phoneThenSms'
   | 'instagramDm'
@@ -37,8 +40,24 @@ const SAVING_PRESETS: Record<SavingPreset, { label: string; min: number; max: nu
   '50-70': { label: '50~70%', min: 50, max: 70 },
 };
 
+const TRACK1_TABS: { key: ScriptTab; label: string }[] = [
+  { key: 'naverMessenger', label: '톡톡·카톡·당근' },
+  { key: 'phoneThenSms', label: '15초통화+문자' },
+  { key: 'instagramDm', label: '인스타 DM' },
+  { key: 'kakaoOrEmail', label: '이메일 제안' },
+  { key: 'followUpDay3', label: 'Day 3' },
+  { key: 'followUpDay6', label: 'Day 6' },
+];
+
+const TRACK2_TABS: { key: ScriptTab; label: string }[] = [
+  { key: 'adCostSaving', label: '절감 진단 톡톡·DM' },
+  { key: 'adCostPhoneSms', label: '15초통화+문자' },
+  { key: 'adCostFollowUp', label: 'Day 3 재안내' },
+];
+
 export function ProspectBuilder({ onGoHome, onOpenPreview, onOpenShort }: ProspectBuilderProps) {
   const agency = getAgencyConfig();
+  const [track, setTrack] = useState<OutreachTrack>('track2');
   const [industry, setIndustry] = useState<IndustryKey>('interior');
   const [businessName, setBusinessName] = useState('한강 디자인 스튜디오');
   const [region, setRegion] = useState('서울 마포구');
@@ -129,6 +148,7 @@ export function ProspectBuilder({ onGoHome, onOpenPreview, onOpenShort }: Prospe
         customIssues,
         defaultAdSpendManwon: monthlyAdSpend,
         searchKeyword: searchKeyword.trim() || undefined,
+        track,
       }),
     [
       businessName,
@@ -142,6 +162,7 @@ export function ProspectBuilder({ onGoHome, onOpenPreview, onOpenShort }: Prospe
       region,
       searchKeyword,
       shortCode,
+      track,
     ],
   );
 
@@ -167,10 +188,19 @@ export function ProspectBuilder({ onGoHome, onOpenPreview, onOpenShort }: Prospe
     onOpenPreview(prospect, compactHash);
   };
 
+  const handleTrackChange = (next: OutreachTrack) => {
+    setTrack(next);
+    setScriptTab(next === 'track1' ? 'naverMessenger' : 'adCostSaving');
+  };
+
   const handleLoadRegistered = (code: string) => {
     const found = REGISTERED_SHORT_LINKS.find((item) => item.code === code);
     if (!found) return;
     const { entry } = found;
+    if (entry.track) {
+      setTrack(entry.track);
+      setScriptTab(entry.track === 'track1' ? 'naverMessenger' : 'adCostSaving');
+    }
     setIndustry(entry.industry);
     setBusinessName(entry.businessName);
     setRegion(entry.region);
@@ -199,15 +229,10 @@ export function ProspectBuilder({ onGoHome, onOpenPreview, onOpenShort }: Prospe
     showNotice(`${prospect.slug}.json 파일을 저장했습니다.`);
   };
 
-  const tabMeta: { key: ScriptTab; label: string; wide?: boolean }[] = [
-    { key: 'adCostSaving', label: '기존 광고주 (절감 훅)', wide: true },
-    { key: 'naverMessenger', label: '톡톡·카톡·당근' },
-    { key: 'phoneThenSms', label: '15초통화+문자' },
-    { key: 'instagramDm', label: '인스타 DM' },
-    { key: 'kakaoOrEmail', label: '이메일 제안' },
-    { key: 'followUpDay3', label: 'Day 3' },
-    { key: 'followUpDay6', label: 'Day 6' },
-  ];
+  const activeTabs = track === 'track1' ? TRACK1_TABS : TRACK2_TABS;
+  const trackTargets = REGISTERED_SHORT_LINKS.filter(({ entry }) => entry.track === track && !entry.isSample);
+  const sampleTargets =
+    track === 'track1' ? REGISTERED_SHORT_LINKS.filter(({ entry }) => entry.isSample) : [];
 
   const smsDigits = phone.replace(/[^0-9+]/g, '');
   const smsHref = /\d/.test(smsDigits)
@@ -243,15 +268,56 @@ export function ProspectBuilder({ onGoHome, onOpenPreview, onOpenShort }: Prospe
       </header>
 
       <main className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
+        {/* 2-Track Switcher */}
+        <div
+          className="grid min-w-0 gap-2.5 sm:grid-cols-2 lg:col-span-2"
+          role="group"
+          aria-label="영업 트랙 선택"
+        >
+          <button
+            type="button"
+            aria-pressed={track === 'track1'}
+            onClick={() => handleTrackChange('track1')}
+            className={`min-w-0 rounded-2xl border px-4 py-3.5 text-left transition ${
+              track === 'track1'
+                ? 'border-sky-400 bg-sky-500/15 text-sky-100 ring-1 ring-sky-400/40'
+                : 'border-white/10 bg-[#111622] text-slate-300 hover:border-white/25 hover:text-white'
+            }`}
+          >
+            <p className="text-sm font-extrabold">트랙 1 · 광고 미집행 업체</p>
+            <p className="mt-0.5 text-xs opacity-80">홈피 제작 + 네이버 광고 초기 세팅 · ₩49~69만</p>
+          </button>
+          <button
+            type="button"
+            aria-pressed={track === 'track2'}
+            onClick={() => handleTrackChange('track2')}
+            className={`min-w-0 rounded-2xl border px-4 py-3.5 text-left transition ${
+              track === 'track2'
+                ? 'border-emerald-400 bg-emerald-500/15 text-emerald-100 ring-1 ring-emerald-400/40'
+                : 'border-white/10 bg-[#111622] text-slate-300 hover:border-white/25 hover:text-white'
+            }`}
+          >
+            <p className="text-sm font-extrabold">트랙 2 · 기존 광고주 (최적화)</p>
+            <p className="mt-0.5 text-xs opacity-80">광고비 40~70% 절감 진단 + 전환 랜딩 · ₩69~99만</p>
+          </button>
+        </div>
+
         {/* Form */}
         <section className="min-w-0 space-y-4 rounded-2xl border border-white/[0.08] bg-[#111622] p-5">
           <h1 className="text-lg font-extrabold text-white">타깃 업체 정보 입력</h1>
 
-          {REGISTERED_SHORT_LINKS.length > 0 && (
+          {(trackTargets.length > 0 || sampleTargets.length > 0) && (
             <div className="space-y-1.5 rounded-xl border border-white/[0.08] bg-[#0B1019] p-3">
-              <p className="text-[11px] font-bold text-slate-300">등록된 8자 실전 시안 빠른 불러오기</p>
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <p className="text-[11px] font-bold text-slate-200">
+                  {track === 'track1'
+                    ? `트랙 1 타깃 (${trackTargets.length}곳)`
+                    : `트랙 2 타깃 (${trackTargets.length}곳)`}
+                </p>
+                <span className="text-[10px] text-slate-400">8자 실전 시안 빠른 불러오기</span>
+              </div>
               <div className="flex flex-wrap gap-1.5">
-                {REGISTERED_SHORT_LINKS.map(({ code, entry }) => (
+                {trackTargets.map(({ code, entry }) => (
                   <button
                     key={code}
                     type="button"
@@ -262,6 +328,22 @@ export function ProspectBuilder({ onGoHome, onOpenPreview, onOpenShort }: Prospe
                         : 'border-white/10 bg-white/5 text-slate-300 hover:border-white/25 hover:text-white'
                     }`}
                   >
+                    <span>{entry.businessName}</span>
+                    <span className="ml-1 font-mono text-[10px] opacity-75">/{code}</span>
+                  </button>
+                ))}
+                {sampleTargets.map(({ code, entry }) => (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => handleLoadRegistered(code)}
+                    className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
+                      shortCode === code
+                        ? 'border-sky-400 bg-sky-500/20 text-sky-200'
+                        : 'border-white/10 bg-white/5 text-slate-400 hover:border-white/25 hover:text-white'
+                    }`}
+                  >
+                    <span className="mr-1 rounded bg-white/10 px-1 py-0.5 text-[9px] text-sky-200">샘플</span>
                     <span>{entry.businessName}</span>
                     <span className="ml-1 font-mono text-[10px] opacity-75">/{code}</span>
                   </button>
@@ -422,7 +504,7 @@ export function ProspectBuilder({ onGoHome, onOpenPreview, onOpenShort }: Prospe
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-extrabold text-white">맞춤형 한국어 영업 문구</h2>
             <div className="flex flex-wrap items-center gap-1.5">
-              {scriptTab === 'phoneThenSms' && smsHref && (
+              {(scriptTab === 'phoneThenSms' || scriptTab === 'adCostPhoneSms') && smsHref && (
                 <a
                   href={smsHref}
                   className="inline-flex items-center gap-1 rounded-lg border border-sky-400/30 bg-sky-500/15 px-2.5 py-1.5 text-xs font-bold text-sky-200 hover:bg-sky-500/25"
@@ -499,53 +581,53 @@ export function ProspectBuilder({ onGoHome, onOpenPreview, onOpenShort }: Prospe
             </div>
           </div>
 
-          <div className="grid gap-2 rounded-xl border border-white/[0.08] bg-[#0B1019] p-2.5 sm:grid-cols-2">
-            <label className="block min-w-0 space-y-1">
-              <span className="text-[10px] font-semibold text-slate-400">추정 월 광고비 (만 원)</span>
-              <input
-                type="number"
-                min={10}
-                max={5000}
-                step={10}
-                value={monthlyAdSpend}
-                onChange={(e) => {
-                  const next = Number(e.target.value);
-                  setMonthlyAdSpend(Number.isFinite(next) ? next : 100);
-                }}
-                className="factory-input py-1.5 text-xs"
-              />
-            </label>
-            <div className="min-w-0 space-y-1">
-              <span className="block text-[10px] font-semibold text-slate-400">예상 절감 폭</span>
-              <div className="grid grid-cols-3 gap-1" role="group" aria-label="예상 절감 폭">
-                {(Object.keys(SAVING_PRESETS) as SavingPreset[]).map((key) => (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-pressed={savingPreset === key}
-                    onClick={() => setSavingPreset(key)}
-                    className={`rounded-lg py-1.5 text-[10px] font-bold transition ${
-                      savingPreset === key
-                        ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40'
-                        : 'border border-white/10 bg-[#111622] text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    {SAVING_PRESETS[key].label}
-                  </button>
-                ))}
+          {track === 'track2' && (
+            <div className="grid gap-2 rounded-xl border border-white/[0.08] bg-[#0B1019] p-2.5 sm:grid-cols-2">
+              <label className="block min-w-0 space-y-1">
+                <span className="text-[10px] font-semibold text-slate-400">추정 월 광고비 (만 원)</span>
+                <input
+                  type="number"
+                  min={10}
+                  max={5000}
+                  step={10}
+                  value={monthlyAdSpend}
+                  onChange={(e) => {
+                    const next = Number(e.target.value);
+                    setMonthlyAdSpend(Number.isFinite(next) ? next : 100);
+                  }}
+                  className="factory-input py-1.5 text-xs"
+                />
+              </label>
+              <div className="min-w-0 space-y-1">
+                <span className="block text-[10px] font-semibold text-slate-400">예상 절감 폭</span>
+                <div className="grid grid-cols-3 gap-1" role="group" aria-label="예상 절감 폭">
+                  {(Object.keys(SAVING_PRESETS) as SavingPreset[]).map((key) => (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-pressed={savingPreset === key}
+                      onClick={() => setSavingPreset(key)}
+                      className={`rounded-lg py-1.5 text-[10px] font-bold transition ${
+                        savingPreset === key
+                          ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40'
+                          : 'border border-white/10 bg-[#111622] text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {SAVING_PRESETS[key].label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
+          )}
 
           <div className="grid grid-cols-2 gap-1 rounded-xl border border-white/[0.08] bg-[#0B1019] p-1 sm:grid-cols-3">
-            {tabMeta.map((tab) => (
+            {activeTabs.map((tab) => (
               <button
                 key={tab.key}
                 type="button"
                 onClick={() => setScriptTab(tab.key)}
                 className={`rounded-lg py-1.5 text-[11px] font-bold transition ${
-                  tab.wide ? 'col-span-2 sm:col-span-3' : ''
-                } ${
                   scriptTab === tab.key ? 'bg-emerald-500 text-[#090B10]' : 'text-slate-300 hover:text-white'
                 }`}
               >

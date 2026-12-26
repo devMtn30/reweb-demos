@@ -3,14 +3,87 @@
     "industry": "interior",
     "businessName": "한강 디자인 스튜디오",
     "region": "서울 마포구",
+    "track": "track1",
+    "isSample": true,
     "phone": "02-333-0199",
     "searchKeyword": "마포 인테리어",
     "defaultAdSpendManwon": 100
+  },
+  "smtsf0rv": {
+    "industry": "scrap-metal",
+    "businessName": "양지고물상",
+    "region": "서울 강동 · 수도권",
+    "track": "track1",
+    "phone": "상담 대표번호 (기존 채널 연결)",
+    "searchKeyword": "서울 고물상",
+    "defaultAdSpendManwon": 50,
+    "customIssues": [
+      "검색 시 전용 모바일 홈페이지가 없어 블로그 글만 노출됩니다",
+      "당일 고철·비철 시세와 전자 계근대 공개 기준이 한눈에 안 보입니다",
+      "1톤~집게차 출장 수거 요청 버튼이 첫 화면에 고정돼 있지 않습니다"
+    ]
+  },
+  "mvfvxkq7": {
+    "industry": "moving-cargo",
+    "businessName": "마스터 용달이사",
+    "region": "서울 · 경기 수도권",
+    "track": "track1",
+    "phone": "상담 대표번호 (기존 채널 연결)",
+    "searchKeyword": "서울 1톤 용달",
+    "defaultAdSpendManwon": 60,
+    "customIssues": [
+      "전용 모바일 홈페이지 없이 후기 글 위주로 노출돼 첫인상 신뢰가 약합니다",
+      "엘리베이터·계단 조건별 배차 기준과 추가금 없음 안내가 한눈에 안 보입니다",
+      "모바일 하단 고정 직통 문의 바가 없어 급한 배차 고객 이탈이 큽니다"
+    ]
+  },
+  "wpoijv0p": {
+    "industry": "waterproofing-exterior",
+    "businessName": "현광도장건설",
+    "region": "인천 · 서울 수도권",
+    "track": "track1",
+    "phone": "상담 대표번호 (기존 채널 연결)",
+    "searchKeyword": "서울 옥상 방수",
+    "defaultAdSpendManwon": 100,
+    "customIssues": [
+      "학교·공공 시공 실적이 영상·블로그에 흩어져 있어 요약 페이지가 필요합니다",
+      "우레탄·외벽 코킹 공법별 하자보증 기간 비교표가 첫 화면에 없습니다",
+      "모바일 사진 진단·실측 요청 버튼이 한눈에 보이지 않습니다"
+    ]
+  },
+  "sgk92g8t": {
+    "industry": "signage-exterior",
+    "businessName": "성수채널간판",
+    "region": "서울 성동구 성수동",
+    "track": "track1",
+    "phone": "상담 대표번호 (기존 채널 연결)",
+    "searchKeyword": "성수 간판",
+    "defaultAdSpendManwon": 100,
+    "customIssues": [
+      "자체 도매 간판 공장 강점을 보여주는 전용 모바일 쇼케이스가 없습니다",
+      "LED 채널·티타늄·돌출 간판별 소재와 예산 기준 비교가 어렵습니다",
+      "매장 외벽 사진 1장으로 무료 3D 야간 시안을 요청하는 동선이 약합니다"
+    ]
+  },
+  "ini1920t": {
+    "industry": "interior",
+    "businessName": "베리트디자인",
+    "region": "서울 마포 · 강남",
+    "track": "track1",
+    "phone": "상담 대표번호 (기존 채널 연결)",
+    "searchKeyword": "마포 인테리어",
+    "defaultAdSpendManwon": 120,
+    "customIssues": [
+      "정보성 블로그 글은 좋으나 주거·상업 포트폴리오를 모아보는 전용 사이트가 없습니다",
+      "공정표와 무상 A/S 기준이 첫 화면에 정리되지 않아 상담 전 망설임이 생깁니다",
+      "네이버 검색 상위 광고 미집행으로 신규 실측 문의 기회를 놓치고 있습니다"
+    ]
   },
   "dmmnmng7": {
     "industry": "demolition",
     "businessName": "공간철거",
     "region": "서울 · 경기 수도권",
+    "track": "track2",
     "phone": "상담 대표번호 (기존 채널 연결)",
     "currentSiteUrl": "https://hopereturn.co.kr/",
     "searchKeyword": "서울 철거",
@@ -25,6 +98,7 @@
     "industry": "demolition",
     "businessName": "대호철거폐기물",
     "region": "서울 · 경기 수도권",
+    "track": "track2",
     "phone": "상담 대표번호 (기존 채널 연결)",
     "currentSiteUrl": "https://blog.naver.com/daeho3124",
     "searchKeyword": "서울 철거",
@@ -39,6 +113,7 @@
     "industry": "plumbing-leak",
     "businessName": "우동누수설비",
     "region": "서울 강남 · 수도권",
+    "track": "track2",
     "phone": "상담 대표번호 (기존 채널 연결)",
     "currentSiteUrl": "https://m.blog.naver.com/nusuboss8272",
     "searchKeyword": "강남 누수탐지",
@@ -47,6 +122,36 @@
       "강남 누수탐지 고단가 클릭이 일반 모바일 블로그로 유입돼 이탈이 발생합니다",
       "일상배상책임보험 안내와 증상별 자가진단 동선이 첫 화면에 없습니다",
       "3장 사진 서브링크 없이 텍스트 위주로 노출돼 상위 경쟁사 대비 클릭 효율이 불리합니다"
+    ]
+  },
+  "wsp80wed": {
+    "industry": "waste-disposal",
+    "businessName": "우리환경",
+    "region": "서울 · 경기 수도권",
+    "track": "track2",
+    "phone": "상담 대표번호 (기존 채널 연결)",
+    "currentSiteUrl": "https://blog.naver.com/woori428242",
+    "searchKeyword": "서울 폐기물 처리",
+    "defaultAdSpendManwon": 150,
+    "customIssues": [
+      "고단가 폐기물 파워링크 클릭이 일반 블로그로 떨어져 전화 전환율이 낮습니다",
+      "정식 수집·운반 허가와 올바로 인계서 신뢰 배지가 첫 화면에 바로 안 보입니다",
+      "톤수별 차량 매칭·참고 비용표 없이 단순 문의만 유도해 이탈이 큽니다"
+    ]
+  },
+  "wpjg6ad2": {
+    "industry": "waterproofing-exterior",
+    "businessName": "주식회사솔경",
+    "region": "서울 · 경기 수도권",
+    "track": "track2",
+    "phone": "상담 대표번호 (기존 채널 연결)",
+    "currentSiteUrl": "https://blog.naver.com/qqhtjd75",
+    "searchKeyword": "서울 옥상 방수",
+    "defaultAdSpendManwon": 150,
+    "customIssues": [
+      "옥상 방수 상단 파워링크 클릭이 일반 블로그로 유입돼 2,500건 시공 신뢰가 약화됩니다",
+      "공법별(우레탄·우레아·코킹) 하자보증 기간 비교가 첫 화면에 없습니다",
+      "모바일 사진 진단·실측 요청 버튼이 하단에 고정돼 있지 않아 문의 전환을 놓칩니다"
     ]
   }
 }

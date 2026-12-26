@@ -1,6 +1,8 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../App';
+import { ProspectSite } from '../components/ProspectSite';
+import { CLIENT_PROSPECTS } from '../data/registry';
 
 describe('ReWeb Studio App', () => {
   beforeEach(() => {
@@ -195,7 +197,7 @@ describe('ReWeb Studio App', () => {
     expect(screen.getByText('30초 맞춤 시안 & 영업 문구 생성기')).toBeInTheDocument();
   });
 
-  it('renders Naver Powerlink simulator, enforces clinic restriction, and switches messenger tabs', () => {
+  it('renders Naver Powerlink simulator, enforces clinic restriction, and switches Track 1/Track 2 tabs', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '30초 시안 생성기' }));
 
@@ -213,20 +215,23 @@ describe('ReWeb Studio App', () => {
     expect(screen.getByText(/병·의원 업종은 이미지형 서브링크가 제한됩니다/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '214×214 3장 저장' })).toBeNull();
 
-    // Confirm default cost-saving tab hides know-how, and messenger tabs work
+    // Track 2 default tab hides know-how and switches cleanly to Track 1 tabs
     expect(screen.getByText(/저희 자체 저단가 노출 구조 전환 방식/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: '톡톡·카톡·당근' }));
+    expect(screen.getByLabelText('추정 월 광고비 (만 원)')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /트랙 1 · 광고 미집행 업체/ }));
+    expect(screen.queryByLabelText('추정 월 광고비 (만 원)')).toBeNull();
     expect(screen.getByText(/네이버 5% 환급 쿠폰/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: '15초통화+문자' }));
     expect(screen.getByText(/15초 육성 통화 멘트/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '문자 앱 열기' })).toBeInTheDocument();
   });
 
-  it('defaults to 8-char short link, supports registered quick-load and ad-spend updates, and keeps #p= fallback', () => {
+  it('defaults to Track 2 8-char short link, supports 5+5 track quick-loads and ad-spend updates, and keeps #p= fallback', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '30초 시안 생성기' }));
 
-    // Default 8-char link (47 chars total) and cost-saving pitch tab
+    // Default Track 2 shows 5 real existing-advertiser targets + 8-char short link (47 chars)
+    expect(screen.getByText(/트랙 2 타깃 \(5곳\)/)).toBeInTheDocument();
     expect(screen.getByText(/https:\/\/devmtn30\.github\.io\/reweb-demos\/in8zyiil/)).toBeInTheDocument();
     expect(screen.getByText('47자')).toBeInTheDocument();
     expect(screen.getByText('등록됨 · 바로 열림')).toBeInTheDocument();
@@ -241,6 +246,12 @@ describe('ReWeb Studio App', () => {
     fireEvent.click(screen.getByRole('button', { name: '40~60%' }));
     expect(screen.getByText(/월 약 80~120만 원/)).toBeInTheDocument();
 
+    // Switch to Track 1 and verify 5 real non-advertiser targets
+    fireEvent.click(screen.getByRole('button', { name: /트랙 1 · 광고 미집행 업체/ }));
+    expect(screen.getByText(/트랙 1 타깃 \(5곳\)/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /양지고물상/ }));
+    expect(screen.getByText(/https:\/\/devmtn30\.github\.io\/reweb-demos\/smtsf0rv/)).toBeInTheDocument();
+
     // Switch to fallback #p= link and confirm anchor guard still works
     fireEvent.click(screen.getByRole('button', { name: /미배포 임시 링크/ }));
     expect(
@@ -249,14 +260,13 @@ describe('ReWeb Studio App', () => {
 
     fireEvent.click(screen.getByRole('button', { name: '미리보기 열기' }));
     expect(window.location.hash.startsWith('#p=')).toBe(true);
-    // With 3 custom Korean issues loaded, fallback #p= is still compact (<700) vs 8-char /dmmnmng7 (47 total)
     expect(window.location.hash.length).toBeLessThan(700);
 
     act(() => {
       window.history.pushState(null, '', '/#portfolio');
       window.dispatchEvent(new PopStateEvent('popstate'));
     });
-    expect(screen.getAllByText(/공간철거/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/양지고물상/).length).toBeGreaterThan(0);
     expect(screen.queryByText('30초 맞춤 시안 & 영업 문구 생성기')).toBeNull();
   });
 
@@ -320,6 +330,19 @@ describe('ReWeb Studio App', () => {
 
       fireEvent.click(screen.getByRole('button', { name: ctaRegex }));
       expect(await screen.findByRole('button', { name: '무료 상담 접수하기' })).toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it('renders zero empty href="tel:" links across all 13 industry templates with non-numeric phone', () => {
+    for (const demo of CLIENT_PROSPECTS) {
+      const { unmount } = render(
+        <ProspectSite
+          prospect={{ ...demo, phone: '상담 대표번호 (기존 채널 연결)' }}
+          onGoHome={() => undefined}
+        />,
+      );
+      expect(document.querySelectorAll('a[href="tel:"]').length).toBe(0);
       unmount();
     }
   });

@@ -3,6 +3,7 @@ import { ArrowUpRight, Factory, FileCheck2, Layers, Phone, ShieldCheck } from 'l
 import { sanitizeExternalUrl } from '../../config/agency';
 import { photoUrl } from '../../lib/photos';
 import type { ProspectConfig } from '../../types/prospect';
+import { PhoneAction } from '../PhoneAction';
 
 interface LayoutProps {
   prospect: ProspectConfig;
@@ -87,7 +88,6 @@ const FILTERS: { key: SignageFilter; label: string }[] = [
 
 export function SignageLayout({ prospect, onOpenConsult }: LayoutProps) {
   const [filter, setFilter] = useState<SignageFilter>('all');
-  const telHref = `tel:${prospect.phone.replace(/[^0-9+]/g, '')}`;
   const safeMapUrl = sanitizeExternalUrl(prospect.naverMapUrl);
   const safeKakaoUrl = sanitizeExternalUrl(prospect.kakaoUrl);
   const visible = filter === 'all' ? SIGN_SPECS : SIGN_SPECS.filter((s) => s.category === filter);
@@ -110,10 +110,10 @@ export function SignageLayout({ prospect, onOpenConsult }: LayoutProps) {
             <a href="#reviews" className="hover:text-[#F59E0B]">점주 후기</a>
           </nav>
           <div className="flex shrink-0 items-center gap-3">
-            <a href={telHref} className="hidden items-center gap-1.5 text-sm font-extrabold tabular-nums text-[#FBBF24] hover:text-amber-300 lg:inline-flex">
+            <PhoneAction phone={prospect.phone} onFallback={onOpenConsult} className="hidden items-center gap-1.5 text-sm font-extrabold tabular-nums text-[#FBBF24] hover:text-amber-300 lg:inline-flex">
               <Phone className="h-4 w-4" />
               <span>{prospect.phone}</span>
-            </a>
+            </PhoneAction>
             <button type="button" onClick={onOpenConsult} className="bg-[#F59E0B] px-4 py-2.5 text-xs font-extrabold text-[#111113] transition hover:bg-[#FBBF24]">
               {prospect.ctaLabel}
             </button>
@@ -141,10 +141,10 @@ export function SignageLayout({ prospect, onOpenConsult }: LayoutProps) {
               <span>{prospect.ctaLabel}</span>
               <ArrowUpRight className="h-4 w-4" />
             </button>
-            <a href={telHref} className="inline-flex items-center gap-2 border border-white/35 bg-black/50 px-5 py-3.5 text-sm font-extrabold tabular-nums text-white backdrop-blur-sm">
+            <PhoneAction phone={prospect.phone} onFallback={onOpenConsult} className="inline-flex items-center gap-2 border border-white/35 bg-black/50 px-5 py-3.5 text-sm font-extrabold tabular-nums text-white backdrop-blur-sm">
               <Phone className="h-4 w-4 text-[#FBBF24]" />
               <span>{prospect.phone}</span>
-            </a>
+            </PhoneAction>
           </div>
           <p className="mt-4 text-xs text-zinc-300">{prospect.region} · {prospect.hours}</p>
         </div>
@@ -307,10 +307,10 @@ export function SignageLayout({ prospect, onOpenConsult }: LayoutProps) {
       </footer>
 
       <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-white/15 bg-[#0A0A0B] md:hidden">
-        <a href={telHref} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-extrabold text-[#FBBF24]">
+        <PhoneAction phone={prospect.phone} onFallback={onOpenConsult} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-extrabold text-[#FBBF24]">
           <Phone className="h-4 w-4" />
           <span>직통 견적 전화</span>
-        </a>
+        </PhoneAction>
         <button type="button" onClick={onOpenConsult} className="bg-[#F59E0B] py-3.5 text-xs font-extrabold text-[#111113]">무료 3D 시안</button>
       </div>
     </div>

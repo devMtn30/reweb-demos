@@ -3,6 +3,7 @@ import { ArrowUpRight, Camera, CheckCircle2, Layers, Phone, ShieldCheck } from '
 import { sanitizeExternalUrl } from '../../config/agency';
 import { photoUrl } from '../../lib/photos';
 import type { ProspectConfig } from '../../types/prospect';
+import { PhoneAction } from '../PhoneAction';
 
 interface LayoutProps {
   prospect: ProspectConfig;
@@ -64,7 +65,6 @@ const METHODS: MethodSpec[] = [
 
 export function WaterproofingLayout({ prospect, onOpenConsult }: LayoutProps) {
   const [method, setMethod] = useState<MethodKey>('urethane');
-  const telHref = `tel:${prospect.phone.replace(/[^0-9+]/g, '')}`;
   const safeMapUrl = sanitizeExternalUrl(prospect.naverMapUrl);
   const safeKakaoUrl = sanitizeExternalUrl(prospect.kakaoUrl);
   const current = METHODS.find((m) => m.key === method) ?? METHODS[0]!;
@@ -87,10 +87,10 @@ export function WaterproofingLayout({ prospect, onOpenConsult }: LayoutProps) {
             <a href="#reviews" className="hover:text-[#047857]">건축주 후기</a>
           </nav>
           <div className="flex shrink-0 items-center gap-3">
-            <a href={telHref} className="hidden items-center gap-1.5 text-sm font-extrabold tabular-nums text-[#1C1917] hover:text-[#047857] lg:inline-flex">
+            <PhoneAction phone={prospect.phone} onFallback={onOpenConsult} className="hidden items-center gap-1.5 text-sm font-extrabold tabular-nums text-[#1C1917] hover:text-[#047857] lg:inline-flex">
               <Phone className="h-4 w-4 text-[#047857]" />
               <span>{prospect.phone}</span>
-            </a>
+            </PhoneAction>
             <button type="button" onClick={onOpenConsult} className="bg-[#047857] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#065F46]">
               {prospect.ctaLabel}
             </button>
@@ -118,10 +118,10 @@ export function WaterproofingLayout({ prospect, onOpenConsult }: LayoutProps) {
               <span>{prospect.ctaLabel}</span>
               <ArrowUpRight className="h-4 w-4" />
             </button>
-            <a href={telHref} className="inline-flex items-center gap-2 border border-white/40 bg-[#1C1917]/65 px-5 py-3.5 text-sm font-extrabold tabular-nums text-white backdrop-blur-sm">
+            <PhoneAction phone={prospect.phone} onFallback={onOpenConsult} className="inline-flex items-center gap-2 border border-white/40 bg-[#1C1917]/65 px-5 py-3.5 text-sm font-extrabold tabular-nums text-white backdrop-blur-sm">
               <Phone className="h-4 w-4 text-[#6EE7B7]" />
               <span>{prospect.phone}</span>
-            </a>
+            </PhoneAction>
           </div>
           <p className="mt-4 text-xs text-stone-200">{prospect.region} · {prospect.hours}</p>
         </div>
@@ -284,10 +284,10 @@ export function WaterproofingLayout({ prospect, onOpenConsult }: LayoutProps) {
       </footer>
 
       <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-stone-300 bg-white md:hidden">
-        <a href={telHref} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-extrabold text-[#1C1917]">
+        <PhoneAction phone={prospect.phone} onFallback={onOpenConsult} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-extrabold text-[#1C1917]">
           <Phone className="h-4 w-4 text-[#047857]" />
           <span>직통 실측 전화</span>
-        </a>
+        </PhoneAction>
         <button type="button" onClick={onOpenConsult} className="bg-[#047857] py-3.5 text-xs font-extrabold text-white">무료 실측 신청</button>
       </div>
     </div>

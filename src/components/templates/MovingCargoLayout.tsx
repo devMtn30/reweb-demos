@@ -3,6 +3,7 @@ import { ArrowUpRight, CheckCircle2, Clock, PackageCheck, Phone, ShieldCheck, Tr
 import { sanitizeExternalUrl } from '../../config/agency';
 import { photoUrl } from '../../lib/photos';
 import type { ProspectConfig } from '../../types/prospect';
+import { PhoneAction } from '../PhoneAction';
 
 interface LayoutProps {
   prospect: ProspectConfig;
@@ -66,7 +67,6 @@ const MOVE_SPECS: MoveSpec[] = [
 export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
   const [moveType, setMoveType] = useState<MoveType>('studio');
   const [hasElevator, setHasElevator] = useState(true);
-  const telHref = `tel:${prospect.phone.replace(/[^0-9+]/g, '')}`;
   const safeMapUrl = sanitizeExternalUrl(prospect.naverMapUrl);
   const safeKakaoUrl = sanitizeExternalUrl(prospect.kakaoUrl);
   const spec = MOVE_SPECS.find((m) => m.key === moveType) ?? MOVE_SPECS[0]!;
@@ -90,13 +90,14 @@ export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
             <a href="#reviews" className="hover:text-[#FB923C]">이용 후기</a>
           </nav>
           <div className="flex shrink-0 items-center gap-3">
-            <a
-              href={telHref}
+            <PhoneAction
+              phone={prospect.phone}
+              onFallback={onOpenConsult}
               className="hidden items-center gap-1.5 text-sm font-extrabold tabular-nums text-[#FB923C] hover:text-orange-300 lg:inline-flex"
             >
               <Phone className="h-4 w-4" />
               <span>{prospect.phone}</span>
-            </a>
+            </PhoneAction>
             <button
               type="button"
               onClick={onOpenConsult}
@@ -136,13 +137,14 @@ export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
               <span>{prospect.ctaLabel}</span>
               <ArrowUpRight className="h-4 w-4" />
             </button>
-            <a
-              href={telHref}
+            <PhoneAction
+              phone={prospect.phone}
+              onFallback={onOpenConsult}
               className="inline-flex items-center gap-2 border border-white/40 bg-[#0F172A]/70 px-5 py-3.5 text-sm font-extrabold tabular-nums text-white backdrop-blur-sm"
             >
               <Phone className="h-4 w-4 text-[#FB923C]" />
               <span>{prospect.phone}</span>
-            </a>
+            </PhoneAction>
           </div>
           <p className="mt-4 text-xs text-slate-300">{prospect.region} · {prospect.hours}</p>
         </div>
@@ -360,10 +362,10 @@ export function MovingCargoLayout({ prospect, onOpenConsult }: LayoutProps) {
       </footer>
 
       <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-white/15 bg-[#090E1A] md:hidden">
-        <a href={telHref} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-extrabold text-[#FB923C]">
+        <PhoneAction phone={prospect.phone} onFallback={onOpenConsult} className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-extrabold text-[#FB923C]">
           <Phone className="h-4 w-4" />
           <span>즉시 배차 전화</span>
-        </a>
+        </PhoneAction>
         <button type="button" onClick={onOpenConsult} className="bg-[#C2410C] py-3.5 text-xs font-extrabold text-white">
           확정 요금 문의
         </button>

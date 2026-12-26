@@ -3,6 +3,7 @@ import { ArrowUpRight, CheckCircle2, Phone, Scale, Truck } from 'lucide-react';
 import { sanitizeExternalUrl } from '../../config/agency';
 import { photoUrl } from '../../lib/photos';
 import type { ProspectConfig } from '../../types/prospect';
+import { PhoneAction } from '../PhoneAction';
 
 interface LayoutProps {
   prospect: ProspectConfig;
@@ -54,7 +55,6 @@ const RATE_TABS: { key: RateTab; label: string; rows: RateRow[] }[] = [
 
 export function ScrapMetalLayout({ prospect, onOpenConsult }: LayoutProps) {
   const [activeTab, setActiveTab] = useState<RateTab>('nonferrous');
-  const telHref = `tel:${prospect.phone.replace(/[^0-9+]/g, '')}`;
   const safeMapUrl = sanitizeExternalUrl(prospect.naverMapUrl);
   const safeKakaoUrl = sanitizeExternalUrl(prospect.kakaoUrl);
 
@@ -78,13 +78,14 @@ export function ScrapMetalLayout({ prospect, onOpenConsult }: LayoutProps) {
             <a href="#location" className="hover:text-[#111827]">야드 위치</a>
           </nav>
           <div className="flex shrink-0 items-center gap-3">
-            <a
-              href={telHref}
+            <PhoneAction
+              phone={prospect.phone}
+              onFallback={onOpenConsult}
               className="hidden items-center gap-1.5 text-sm font-extrabold tabular-nums text-[#111827] hover:text-[#B45309] lg:inline-flex"
             >
               <Phone className="h-4 w-4 text-[#B45309]" />
               <span>{prospect.phone}</span>
-            </a>
+            </PhoneAction>
             <button
               type="button"
               onClick={onOpenConsult}
@@ -119,13 +120,14 @@ export function ScrapMetalLayout({ prospect, onOpenConsult }: LayoutProps) {
                 <span>{prospect.ctaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
-              <a
-                href={telHref}
+              <PhoneAction
+                phone={prospect.phone}
+                onFallback={onOpenConsult}
                 className="inline-flex items-center gap-2 border border-slate-500 bg-white/5 px-5 py-3.5 text-sm font-extrabold tabular-nums text-white hover:border-white"
               >
                 <Phone className="h-4 w-4 text-[#FBBF24]" />
                 <span>{prospect.phone}</span>
-              </a>
+              </PhoneAction>
             </div>
             <p className="mt-4 text-xs text-slate-400">
               {prospect.region} · {prospect.heroBadge}
@@ -377,13 +379,14 @@ export function ScrapMetalLayout({ prospect, onOpenConsult }: LayoutProps) {
 
       {/* Mobile Sticky Bottom Call Bar */}
       <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-slate-300 bg-white md:hidden">
-        <a
-          href={telHref}
+        <PhoneAction
+          phone={prospect.phone}
+          onFallback={onOpenConsult}
           className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-extrabold text-[#111827]"
         >
           <Phone className="h-4 w-4 text-[#B45309]" />
           <span>직통 전화 시세문의</span>
-        </a>
+        </PhoneAction>
         <button
           type="button"
           onClick={onOpenConsult}

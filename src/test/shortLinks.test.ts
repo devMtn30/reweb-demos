@@ -22,8 +22,17 @@ describe('shortLinks (8-char URL registry)', () => {
     }
   });
 
-  it('validates all registered shortLinks.json keys match computeShortCode and hydrate cleanly', () => {
-    expect(REGISTERED_SHORT_LINKS.length).toBeGreaterThanOrEqual(4);
+  it('validates all registered shortLinks.json keys match computeShortCode and cover 5+5 two-track targets', () => {
+    expect(REGISTERED_SHORT_LINKS.length).toBeGreaterThanOrEqual(11);
+    const track1Real = REGISTERED_SHORT_LINKS.filter(
+      ({ entry }) => entry.track === 'track1' && !entry.isSample,
+    );
+    const track2Real = REGISTERED_SHORT_LINKS.filter(
+      ({ entry }) => entry.track === 'track2' && !entry.isSample,
+    );
+    expect(track1Real.length).toBeGreaterThanOrEqual(5);
+    expect(track2Real.length).toBeGreaterThanOrEqual(5);
+
     for (const { code, entry } of REGISTERED_SHORT_LINKS) {
       expect(isValidShortCode(code)).toBe(true);
       expect(code).toBe(computeShortCode(entry.industry, entry.businessName, entry.region));

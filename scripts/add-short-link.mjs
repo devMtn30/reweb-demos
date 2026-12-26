@@ -47,6 +47,8 @@ const industry = (getArg('--industry') || '').trim();
 const businessName = (getArg('--name') || '').trim();
 const region = (getArg('--region') || '').trim();
 const phone = (getArg('--phone') || '').trim();
+const track = (getArg('--track') || '').trim();
+const isSample = process.argv.includes('--sample');
 const currentSiteUrl = (getArg('--url') || '').trim();
 const searchKeyword = (getArg('--keyword') || '').trim();
 const spendRaw = Number(getArg('--spend') || '');
@@ -55,7 +57,7 @@ const issuesRaw = (getArg('--issues') || '').trim();
 if (!INDUSTRY_PREFIX.has(industry) || !businessName || !region) {
   console.log('Usage:');
   console.log(
-    '  npm run short-link -- --industry <key> --name "<업체명>" --region "<지역>" [--phone "..."] [--url "..."] [--keyword "..."] [--spend 100] [--issues "문제1,문제2,문제3"]',
+    '  npm run short-link -- --industry <key> --name "<업체명>" --region "<지역>" [--track track1|track2] [--sample] [--phone "..."] [--url "..."] [--keyword "..."] [--spend 100] [--issues "문제1,문제2,문제3"]',
   );
   process.exit(1);
 }
@@ -74,6 +76,8 @@ const entry = {
   industry,
   businessName,
   region,
+  ...(track === 'track1' || track === 'track2' ? { track } : {}),
+  ...(isSample ? { isSample: true } : {}),
   ...(phone ? { phone } : {}),
   ...(currentSiteUrl ? { currentSiteUrl } : {}),
   ...(searchKeyword ? { searchKeyword } : {}),
