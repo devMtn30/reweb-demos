@@ -192,4 +192,29 @@ describe('ReWeb Studio App', () => {
     });
     expect(screen.getByText('30초 맞춤 시안 & 영업 문구 생성기')).toBeInTheDocument();
   });
+
+  it('renders Naver Powerlink simulator, enforces clinic restriction, and switches messenger tabs', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: '30초 시안 생성기' }));
+
+    expect(screen.getByText('네이버 최상단 파워링크 · 이미지형 서브링크 미리보기')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '메신저용 시안 PNG 저장' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '214×214 3장 저장' })).toBeInTheDocument();
+
+    // Switch to demolition and confirm keyword & labels update
+    fireEvent.click(screen.getByRole('button', { name: '철거·원상복구' }));
+    expect(screen.getByLabelText('네이버 검색 키워드')).toHaveValue('서울 마포 철거');
+    expect(screen.getByLabelText('서브링크 1 라벨')).toHaveValue('무료방문견적');
+
+    // Switch to clinic and confirm Naver policy notice & hidden 214x214 bulk button
+    fireEvent.click(screen.getByRole('button', { name: '치과·의원' }));
+    expect(screen.getByText(/병·의원 업종은 이미지형 서브링크가 제한됩니다/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '214×214 3장 저장' })).toBeNull();
+
+    // Confirm messenger script tabs work
+    expect(screen.getByText(/네이버 5% 환급 쿠폰/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '15초통화+문자' }));
+    expect(screen.getByText(/15초 육성 통화 멘트/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '문자 앱 열기' })).toBeInTheDocument();
+  });
 });

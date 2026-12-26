@@ -1,17 +1,24 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, Check, Copy, Download, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Check, Copy, Download, ExternalLink, MessageSquare } from 'lucide-react';
 import { getAgencyConfig } from '../config/agency';
 import { buildProspectDraft, INDUSTRY_LIST, slugifyBasic } from '../data/industries';
 import { generateOutreachBundle } from '../lib/outreachTemplates';
 import { encodeProspectPreview } from '../lib/previewCodec';
 import type { IndustryKey, ProspectConfig } from '../types/prospect';
+import { NaverAdPreviewCard } from './NaverAdPreviewCard';
 
 interface ProspectBuilderProps {
   onGoHome: () => void;
   onOpenPreview: (prospect: ProspectConfig) => void;
 }
 
-type ScriptTab = 'instagramDm' | 'kakaoOrEmail' | 'followUpDay3' | 'followUpDay6';
+type ScriptTab =
+  | 'naverMessenger'
+  | 'phoneThenSms'
+  | 'instagramDm'
+  | 'kakaoOrEmail'
+  | 'followUpDay3'
+  | 'followUpDay6';
 
 export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProps) {
   const agency = getAgencyConfig();
@@ -26,7 +33,7 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
   const [issuesText, setIssuesText] = useState(
     '모바일에서 사진이 좌우로 넘쳐 불편합니다.\n상담 신청 버튼이 하단에 숨어 있습니다.\n예상 시공 비용 안내가 없어 이탈합니다.',
   );
-  const [scriptTab, setScriptTab] = useState<ScriptTab>('instagramDm');
+  const [scriptTab, setScriptTab] = useState<ScriptTab>('naverMessenger');
   const [toast, setToast] = useState('');
 
   const prospect = useMemo(
@@ -83,11 +90,20 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
   };
 
   const tabMeta: { key: ScriptTab; label: string }[] = [
+    { key: 'naverMessenger', label: '톡톡·카톡·당근' },
+    { key: 'phoneThenSms', label: '15초통화+문자' },
     { key: 'instagramDm', label: '인스타 DM' },
-    { key: 'kakaoOrEmail', label: '카톡·이메일' },
+    { key: 'kakaoOrEmail', label: '이메일 제안' },
     { key: 'followUpDay3', label: 'Day 3' },
     { key: 'followUpDay6', label: 'Day 6' },
   ];
+
+  const smsDigits = phone.replace(/[^0-9+]/g, '');
+  const smsHref = smsDigits
+    ? `sms:${smsDigits}?body=${encodeURIComponent(
+        `안녕하세요, ${prospect.businessName} 대표님! 방금 통화드린 ${agency.agencyName}입니다. 무료 리뉴얼 시안 링크 공유드립니다.\n${previewUrl}`,
+      )}`
+    : '';
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#090B10] text-slate-100">
@@ -250,19 +266,30 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
 
         {/* Outreach Script Panel */}
         <section className="flex min-w-0 flex-col gap-3 rounded-2xl border border-white/[0.08] bg-[#111622] p-5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-extrabold text-white">맞춤형 한국어 영업 문구</h2>
-            <button
-              type="button"
-              onClick={() => handleCopy(scripts[scriptTab], '선택한 영업 문구를 복사했습니다.')}
-              className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/20 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/30"
-            >
-              <Copy className="h-3.5 w-3.5" />
-              <span>복사하기</span>
-            </button>
+            <div className="flex items-center gap-1.5">
+              {scriptTab === 'phoneThenSms' && smsHref && (
+                <a
+                  href={smsHref}
+                  className="inline-flex items-center gap-1 rounded-lg border border-sky-400/30 bg-sky-500/15 px-2.5 py-1.5 text-xs font-bold text-sky-200 hover:bg-sky-500/25"
+                >
+                  <MessageSquare className="h-3.5 w-3.5" />
+                  <span>문자 앱 열기</span>
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => handleCopy(scripts[scriptTab], '선택한 영업 문구를 복사했습니다.')}
+                className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/20 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/30"
+              >
+                <Copy className="h-3.5 w-3.5" />
+                <span>복사하기</span>
+              </button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-4 gap-1 rounded-xl border border-white/[0.08] bg-[#0B1019] p-1">
+          <div className="grid grid-cols-2 gap-1 rounded-xl border border-white/[0.08] bg-[#0B1019] p-1 sm:grid-cols-3">
             {tabMeta.map((tab) => (
               <button
                 key={tab.key}
@@ -287,6 +314,8 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
             깔끔한 전용 주소(<code className="font-mono">/demo/{prospect.slug}/</code>)와 업체명 OG 제목이 자동으로 생성됩니다.
           </p>
         </section>
+
+        <NaverAdPreviewCard prospect={prospect} onNotify={showNotice} />
       </main>
 
       {toast && (
