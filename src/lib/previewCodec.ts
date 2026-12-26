@@ -34,9 +34,9 @@ const INDUSTRY_TO_CODE: Record<IndustryKey, string> = {
   'signage-exterior': 'sg',
 };
 
-const CODE_TO_INDUSTRY: Record<string, IndustryKey> = Object.fromEntries(
+const CODE_TO_INDUSTRY = new Map<string, IndustryKey>(
   Object.entries(INDUSTRY_TO_CODE).map(([key, code]) => [code, key as IndustryKey]),
-) as Record<string, IndustryKey>;
+);
 
 export interface CompactPreviewInput {
   slug?: string;
@@ -254,7 +254,7 @@ export function decodeProspectPreview(
       const obj = parsed as Record<string, unknown>;
       const rawInd = typeof obj.i === 'string' ? obj.i : '';
       const industry =
-        CODE_TO_INDUSTRY[rawInd] ??
+        CODE_TO_INDUSTRY.get(rawInd) ??
         (VALID_INDUSTRIES.has(rawInd as IndustryKey)
           ? (rawInd as IndustryKey)
           : fallback.industry);

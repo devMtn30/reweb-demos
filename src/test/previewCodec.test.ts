@@ -84,5 +84,20 @@ describe('previewCodec', () => {
     expect(decodedCustom.prospect.naverMapUrl).toBeUndefined();
     expect(isPreviewHash('#diagnose')).toBe(false);
     expect(isPreviewHash('#preview=abc')).toBe(true);
+
+    // Prototype key collision safety (constructor / toString / __proto__)
+    for (const badCode of ['constructor', 'toString', '__proto__']) {
+      const json = JSON.stringify({ i: badCode, n: '테스트', r: '서울' });
+      const b64 = btoa(
+        Array.from(new TextEncoder().encode(json), (b) => String.fromCharCode(b)).join(''),
+      )
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '');
+      const decoded = decodeProspectPreview(`#p=${b64}`, fallback);
+      expect(decoded.valid).toBe(true);
+      expect(decoded.prospect.industry).toBe(fallback.industry);
+      expect(decoded.prospect.businessName).toBe('테스트');
+    }
   });
 });
