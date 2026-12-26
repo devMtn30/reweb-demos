@@ -284,4 +284,43 @@ describe('ReWeb Studio App', () => {
     });
     expect(screen.getByText('아틀리에 공간 인테리어')).toBeInTheDocument();
   });
+
+  it('clears searchKeyword on industry/region change and supports manual editing in /builder/', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: '30초 시안 생성기' }));
+
+    fireEvent.click(screen.getByRole('button', { name: /공간철거/ }));
+    const keywordInput = screen.getByLabelText('검색 키워드 (비우면 업종·지역 자동)');
+    expect(keywordInput).toHaveValue('서울 철거');
+    expect(screen.getByText(/"서울 철거"/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '치과·의원' }));
+    expect(keywordInput).toHaveValue('');
+    expect(screen.queryByText(/"서울 철거"/)).toBeNull();
+
+    fireEvent.change(keywordInput, { target: { value: '송파 임플란트 치과' } });
+    expect(screen.getByText(/"송파 임플란트 치과"/)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('지역'), { target: { value: '부산 해운대구' } });
+    expect(keywordInput).toHaveValue('');
+    expect(screen.queryByText(/"송파 임플란트 치과"/)).toBeNull();
+  });
+
+  it('falls back non-numeric short-link phone CTAs to consultation modal instead of empty tel:', async () => {
+    for (const [code, bizName, ctaRegex] of [
+      ['dmmnmng7', '공간철거', /직통 전화 상담/],
+      ['plp6qc1k', '우동누수설비', /24시 긴급 전화/],
+    ] as const) {
+      window.__REWEB_INITIAL_ROUTE__ = { view: 'short', code };
+      window.history.replaceState(null, '', `/${code}/`);
+      const { unmount } = render(<App />);
+
+      expect(screen.getAllByText(new RegExp(bizName)).length).toBeGreaterThan(0);
+      expect(document.querySelectorAll('a[href="tel:"]').length).toBe(0);
+
+      fireEvent.click(screen.getByRole('button', { name: ctaRegex }));
+      expect(await screen.findByRole('button', { name: '무료 상담 접수하기' })).toBeInTheDocument();
+      unmount();
+    }
+  });
 });

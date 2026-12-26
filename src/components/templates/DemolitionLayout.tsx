@@ -3,6 +3,7 @@ import { ArrowUpRight, CheckCircle2, FileCheck2, Phone, Recycle, ShieldCheck } f
 import { sanitizeExternalUrl } from '../../config/agency';
 import { photoUrl } from '../../lib/photos';
 import type { ProspectConfig } from '../../types/prospect';
+import { PhoneAction } from '../PhoneAction';
 
 interface LayoutProps {
   prospect: ProspectConfig;
@@ -61,7 +62,6 @@ export function DemolitionLayout({ prospect, onOpenConsult }: LayoutProps) {
   const [spaceType, setSpaceType] = useState<SpaceType>('retail');
   const [areaPyeong, setAreaPyeong] = useState<number>(30);
 
-  const telHref = `tel:${prospect.phone.replace(/[^0-9+]/g, '')}`;
   const safeMapUrl = sanitizeExternalUrl(prospect.naverMapUrl);
   const safeKakaoUrl = sanitizeExternalUrl(prospect.kakaoUrl);
 
@@ -92,13 +92,14 @@ export function DemolitionLayout({ prospect, onOpenConsult }: LayoutProps) {
             <a href="#services" className="hover:text-[#F59E0B]">시공 분야</a>
           </nav>
           <div className="flex shrink-0 items-center gap-2.5">
-            <a
-              href={telHref}
+            <PhoneAction
+              phone={prospect.phone}
+              onFallback={onOpenConsult}
               className="hidden items-center gap-1.5 text-sm font-extrabold tabular-nums text-[#FBBF24] hover:text-amber-300 lg:inline-flex"
             >
               <Phone className="h-4 w-4" />
               <span>{prospect.phone}</span>
-            </a>
+            </PhoneAction>
             <button
               type="button"
               onClick={onOpenConsult}
@@ -138,13 +139,14 @@ export function DemolitionLayout({ prospect, onOpenConsult }: LayoutProps) {
               <span>{prospect.ctaLabel}</span>
               <ArrowUpRight className="h-4 w-4" />
             </button>
-            <a
-              href={telHref}
+            <PhoneAction
+              phone={prospect.phone}
+              onFallback={onOpenConsult}
               className="inline-flex items-center gap-2 border border-white/40 bg-[#141619]/70 px-5 py-3.5 text-sm font-extrabold tabular-nums text-white backdrop-blur-sm hover:border-white"
             >
               <Phone className="h-4 w-4 text-[#FBBF24]" />
               <span>{prospect.phone}</span>
-            </a>
+            </PhoneAction>
           </div>
           <p className="mt-4 text-xs text-stone-300">
             {prospect.region} · {prospect.hours}
@@ -473,13 +475,14 @@ export function DemolitionLayout({ prospect, onOpenConsult }: LayoutProps) {
 
       {/* Mobile Sticky Bottom Call Bar */}
       <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-white/15 bg-[#141619] md:hidden">
-        <a
-          href={telHref}
+        <PhoneAction
+          phone={prospect.phone}
+          onFallback={onOpenConsult}
           className="flex items-center justify-center gap-1.5 py-3.5 text-xs font-extrabold text-[#FBBF24]"
         >
           <Phone className="h-4 w-4" />
           <span>직통 전화 상담</span>
-        </a>
+        </PhoneAction>
         <button
           type="button"
           onClick={onOpenConsult}

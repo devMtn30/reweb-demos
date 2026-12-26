@@ -3,6 +3,7 @@ import { ArrowUpRight, CheckCircle2, Droplets, FileText, Phone, ShieldCheck, Wre
 import { sanitizeExternalUrl } from '../../config/agency';
 import { photoUrl } from '../../lib/photos';
 import type { ProspectConfig } from '../../types/prospect';
+import { PhoneAction } from '../PhoneAction';
 
 interface LayoutProps {
   prospect: ProspectConfig;
@@ -57,7 +58,6 @@ const SYMPTOMS: SymptomInfo[] = [
 
 export function PlumbingLeakLayout({ prospect, onOpenConsult }: LayoutProps) {
   const [selected, setSelected] = useState<LeakSymptom>('ceiling');
-  const telHref = `tel:${prospect.phone.replace(/[^0-9+]/g, '')}`;
   const safeMapUrl = sanitizeExternalUrl(prospect.naverMapUrl);
   const safeKakaoUrl = sanitizeExternalUrl(prospect.kakaoUrl);
   const current = SYMPTOMS.find((s) => s.key === selected) ?? SYMPTOMS[0]!;
@@ -80,13 +80,14 @@ export function PlumbingLeakLayout({ prospect, onOpenConsult }: LayoutProps) {
             <a href="#reviews" className="hover:text-white">고객 후기</a>
           </nav>
           <div className="flex shrink-0 items-center gap-2.5">
-            <a
-              href={telHref}
+            <PhoneAction
+              phone={prospect.phone}
+              onFallback={onOpenConsult}
               className="hidden items-center gap-1.5 text-sm font-extrabold tabular-nums text-[#7DD3FC] hover:text-white lg:inline-flex"
             >
               <Phone className="h-4 w-4" />
               <span>{prospect.phone}</span>
-            </a>
+            </PhoneAction>
             <button
               type="button"
               onClick={onOpenConsult}
@@ -118,13 +119,14 @@ export function PlumbingLeakLayout({ prospect, onOpenConsult }: LayoutProps) {
             {prospect.heroSubheadline}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={telHref}
+            <PhoneAction
+              phone={prospect.phone}
+              onFallback={onOpenConsult}
               className="inline-flex items-center gap-2 bg-[#DC2626] px-6 py-3.5 text-sm font-extrabold tabular-nums text-white transition hover:bg-[#B91C1C]"
             >
               <Phone className="h-4 w-4" />
               <span>24시 긴급 {prospect.phone}</span>
-            </a>
+            </PhoneAction>
             <button
               type="button"
               onClick={onOpenConsult}
@@ -239,13 +241,14 @@ export function PlumbingLeakLayout({ prospect, onOpenConsult }: LayoutProps) {
                   <span>이 증상으로 긴급 점검 요청</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </button>
-                <a
-                  href={telHref}
+                <PhoneAction
+                  phone={prospect.phone}
+                  onFallback={onOpenConsult}
                   className="inline-flex items-center justify-center gap-2 border border-[#0B2239] bg-white px-5 py-3.5 text-sm font-extrabold tabular-nums text-[#0B2239]"
                 >
                   <Phone className="h-4 w-4 text-[#DC2626]" />
                   <span>바로 전화</span>
-                </a>
+                </PhoneAction>
               </div>
             </div>
           </div>
@@ -350,10 +353,14 @@ export function PlumbingLeakLayout({ prospect, onOpenConsult }: LayoutProps) {
       </footer>
 
       <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-sky-200/20 bg-[#071829] md:hidden">
-        <a href={telHref} className="flex items-center justify-center gap-1.5 bg-[#DC2626] py-3.5 text-xs font-extrabold text-white">
+        <PhoneAction
+          phone={prospect.phone}
+          onFallback={onOpenConsult}
+          className="flex items-center justify-center gap-1.5 bg-[#DC2626] py-3.5 text-xs font-extrabold text-white"
+        >
           <Phone className="h-4 w-4" />
           <span>24시 긴급 전화</span>
-        </a>
+        </PhoneAction>
         <button type="button" onClick={onOpenConsult} className="bg-[#0369A1] py-3.5 text-xs font-extrabold text-white">
           사진 진단 요청
         </button>

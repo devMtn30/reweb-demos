@@ -234,7 +234,7 @@ export function ProspectBuilder({ onGoHome, onOpenPreview, onOpenShort }: Prospe
           <button
             type="button"
             onClick={handleOpenActivePreview}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-extrabold text-[#090B10] hover:brightness-110"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-extrabold text-[#090B10] hover:brightness-110"
           >
             <span>시안 열기</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -275,7 +275,10 @@ export function ProspectBuilder({ onGoHome, onOpenPreview, onOpenShort }: Prospe
               <button
                 key={item.key}
                 type="button"
-                onClick={() => setIndustry(item.key)}
+                onClick={() => {
+                  setIndustry(item.key);
+                  setSearchKeyword('');
+                }}
                 className={`rounded-xl border px-2 py-2 text-xs font-bold transition ${
                   industry === item.key
                     ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
@@ -302,7 +305,10 @@ export function ProspectBuilder({ onGoHome, onOpenPreview, onOpenShort }: Prospe
               <input
                 type="text"
                 value={region}
-                onChange={(e) => setRegion(e.target.value)}
+                onChange={(e) => {
+                  setRegion(e.target.value);
+                  setSearchKeyword('');
+                }}
                 className="factory-input"
               />
             </label>
@@ -347,16 +353,28 @@ export function ProspectBuilder({ onGoHome, onOpenPreview, onOpenShort }: Prospe
             </label>
           </div>
 
-          <label className="block space-y-1">
-            <span className="text-[11px] font-semibold text-slate-400">히어로 헤드라인 (비우면 자동 생성)</span>
-            <input
-              type="text"
-              value={customHeadline}
-              onChange={(e) => setCustomHeadline(e.target.value)}
-              placeholder="예: 마포·성수 상업공간 100건 완공"
-              className="factory-input"
-            />
-          </label>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="block space-y-1">
+              <span className="text-[11px] font-semibold text-slate-400">히어로 헤드라인 (비우면 자동 생성)</span>
+              <input
+                type="text"
+                value={customHeadline}
+                onChange={(e) => setCustomHeadline(e.target.value)}
+                placeholder="예: 마포·성수 상업공간 100건 완공"
+                className="factory-input"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-[11px] font-semibold text-slate-400">검색 키워드 (비우면 업종·지역 자동)</span>
+              <input
+                type="text"
+                value={searchKeyword}
+                onChange={(e) => setSearchKeyword(e.target.value)}
+                placeholder="예: 서울 철거"
+                className="factory-input"
+              />
+            </label>
+          </div>
 
           <label className="block space-y-1">
             <span className="text-[11px] font-semibold text-slate-400">
