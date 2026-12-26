@@ -1,4 +1,5 @@
 import { sanitizeWebUrl } from '../config/agency';
+import { buildProspectDraft } from '../data/industries';
 import type { AuditIssue, IndustryKey, MetricItem, PortfolioItem, ProspectConfig, ReviewItem, ServiceItem } from '../types/prospect';
 
 const VALID_INDUSTRIES = new Set<IndustryKey>([
@@ -16,6 +17,42 @@ const VALID_INDUSTRIES = new Set<IndustryKey>([
   'waterproofing-exterior',
   'signage-exterior',
 ]);
+
+const INDUSTRY_TO_CODE: Record<IndustryKey, string> = {
+  interior: 'in',
+  'tax-legal': 'tx',
+  fitness: 'ft',
+  academy: 'ac',
+  'clinic-b2b': 'cl',
+  demolition: 'dm',
+  'scrap-metal': 'sm',
+  'plumbing-leak': 'pl',
+  'waste-disposal': 'ws',
+  'moving-cargo': 'mv',
+  'aircon-hvac': 'hv',
+  'waterproofing-exterior': 'wp',
+  'signage-exterior': 'sg',
+};
+
+const CODE_TO_INDUSTRY: Record<string, IndustryKey> = Object.fromEntries(
+  Object.entries(INDUSTRY_TO_CODE).map(([key, code]) => [code, key as IndustryKey]),
+) as Record<string, IndustryKey>;
+
+export interface CompactPreviewInput {
+  slug?: string;
+  industry: IndustryKey;
+  businessName: string;
+  region: string;
+  phone?: string;
+  kakaoUrl?: string;
+  naverMapUrl?: string;
+  customHeadline?: string;
+  customIssues?: string[];
+}
+
+export function isPreviewHash(hash: string): boolean {
+  return /(?:^#|&)(?:p|preview)=/.test(hash);
+}
 
 function utf8ToBase64Url(str: string): string {
   const bytes = new TextEncoder().encode(str);
@@ -167,6 +204,31 @@ export function sanitizeProspectConfig(raw: unknown, fallback: ProspectConfig): 
   };
 }
 
+export function encodeCompactPreview(input: CompactPreviewInput): string {
+  const payload: Record<string, unknown> = {
+    i: INDUSTRY_TO_CODE[input.industry] ?? 'in',
+    n: input.businessName.trim().slice(0, 80),
+    r: input.region.trim().slice(0, 60),
+  };
+  const cleanSlug = input.slug?.trim().toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 48);
+  if (cleanSlug) payload.s = cleanSlug;
+  const cleanPhone = input.phone?.trim().slice(0, 32);
+  if (cleanPhone) payload.p = cleanPhone;
+  const cleanHeadline = input.customHeadline?.trim().slice(0, 140);
+  if (cleanHeadline) payload.h = cleanHeadline;
+  const safeKakao = sanitizeWebUrl(input.kakaoUrl);
+  if (safeKakao) payload.k = safeKakao;
+  const safeMap = sanitizeWebUrl(input.naverMapUrl);
+  if (safeMap) payload.m = safeMap;
+  const cleanIssues = (input.customIssues ?? [])
+    .map((s) => s.trim().slice(0, 220))
+    .filter(Boolean)
+    .slice(0, 4);
+  if (cleanIssues.length > 0) payload.q = cleanIssues;
+
+  return `#p=${utf8ToBase64Url(JSON.stringify(payload))}`;
+}
+
 export function encodeProspectPreview(prospect: ProspectConfig): string {
   const json = JSON.stringify(prospect);
   return `#preview=${utf8ToBase64Url(json)}`;
@@ -177,6 +239,47 @@ export function decodeProspectPreview(
   fallback: ProspectConfig,
 ): { prospect: ProspectConfig; valid: boolean } {
   if (!hash) return { prospect: fallback, valid: false };
+
+  const compactMatch = hash.match(/(?:^#|&|^)p=([A-Za-z0-9\-_]+)/);
+  if (compactMatch?.[1]) {
+    const compactPayload = compactMatch[1];
+    if (compactPayload.length > 12_000) {
+      return { prospect: fallback, valid: false };
+    }
+    try {
+      const parsed: unknown = JSON.parse(base64UrlToUtf8(compactPayload));
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return { prospect: fallback, valid: false };
+      }
+      const obj = parsed as Record<string, unknown>;
+      const rawInd = typeof obj.i === 'string' ? obj.i : '';
+      const industry =
+        CODE_TO_INDUSTRY[rawInd] ??
+        (VALID_INDUSTRIES.has(rawInd as IndustryKey)
+          ? (rawInd as IndustryKey)
+          : fallback.industry);
+      const draft = buildProspectDraft({
+        slug: typeof obj.s === 'string' ? obj.s : undefined,
+        industry,
+        businessName: safeStr(obj.n, fallback.businessName, 80),
+        region: safeStr(obj.r, fallback.region, 60),
+        phone: typeof obj.p === 'string' ? obj.p : undefined,
+        kakaoUrl: sanitizeWebUrl(obj.k) || undefined,
+        naverMapUrl: sanitizeWebUrl(obj.m) || undefined,
+        customHeadline: typeof obj.h === 'string' ? obj.h : undefined,
+        customIssues: Array.isArray(obj.q)
+          ? obj.q.filter((x): x is string => typeof x === 'string').slice(0, 4)
+          : undefined,
+      });
+      return {
+        prospect: sanitizeProspectConfig(draft, fallback),
+        valid: true,
+      };
+    } catch {
+      return { prospect: fallback, valid: false };
+    }
+  }
+
   const match = hash.match(/(?:^#|&|^)preview=([A-Za-z0-9\-_]+)/);
   const payload = match?.[1];
   if (!payload || payload.length > 24_000) {

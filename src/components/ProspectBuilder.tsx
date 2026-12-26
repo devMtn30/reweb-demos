@@ -3,14 +3,16 @@ import { ArrowLeft, Check, Copy, Download, ExternalLink, MessageSquare } from 'l
 import { getAgencyConfig } from '../config/agency';
 import { buildProspectDraft, INDUSTRY_LIST, slugifyBasic } from '../data/industries';
 import { generateOutreachBundle } from '../lib/outreachTemplates';
-import { encodeProspectPreview } from '../lib/previewCodec';
+import { encodeCompactPreview } from '../lib/previewCodec';
 import type { IndustryKey, ProspectConfig } from '../types/prospect';
 import { NaverAdPreviewCard } from './NaverAdPreviewCard';
 
 interface ProspectBuilderProps {
   onGoHome: () => void;
-  onOpenPreview: (prospect: ProspectConfig) => void;
+  onOpenPreview: (prospect: ProspectConfig, customHash?: string) => void;
 }
+
+type LinkMode = 'instant' | 'deployed';
 
 type ScriptTab =
   | 'naverMessenger'
@@ -30,11 +32,19 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
   const [kakaoUrl, setKakaoUrl] = useState('');
   const [naverMapUrl, setNaverMapUrl] = useState('');
   const [customHeadline, setCustomHeadline] = useState('');
-  const [issuesText, setIssuesText] = useState(
-    '모바일에서 사진이 좌우로 넘쳐 불편합니다.\n상담 신청 버튼이 하단에 숨어 있습니다.\n예상 시공 비용 안내가 없어 이탈합니다.',
-  );
+  const [issuesText, setIssuesText] = useState('');
+  const [linkMode, setLinkMode] = useState<LinkMode>('instant');
   const [scriptTab, setScriptTab] = useState<ScriptTab>('naverMessenger');
   const [toast, setToast] = useState('');
+
+  const customIssues = useMemo(
+    () =>
+      issuesText
+        .split(/\n|,/)
+        .map((s) => s.trim())
+        .filter(Boolean),
+    [issuesText],
+  );
 
   const prospect = useMemo(
     () =>
@@ -47,19 +57,32 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
         kakaoUrl,
         naverMapUrl,
         customHeadline,
-        customIssues: issuesText
-          .split(/\n|,/)
-          .map((s) => s.trim())
-          .filter(Boolean),
+        customIssues,
       }),
-    [businessName, customHeadline, industry, issuesText, kakaoUrl, naverMapUrl, phone, region, slugInput],
+    [businessName, customHeadline, customIssues, industry, kakaoUrl, naverMapUrl, phone, region, slugInput],
   );
 
-  const previewHash = useMemo(() => encodeProspectPreview(prospect), [prospect]);
-  const previewUrl = `${agency.siteUrl}/${previewHash}`;
+  const compactHash = useMemo(
+    () =>
+      encodeCompactPreview({
+        slug: prospect.slug,
+        industry,
+        businessName,
+        region,
+        phone,
+        kakaoUrl,
+        naverMapUrl,
+        customHeadline,
+        customIssues,
+      }),
+    [businessName, customHeadline, customIssues, industry, kakaoUrl, naverMapUrl, phone, prospect.slug, region],
+  );
+  const instantUrl = `${agency.siteUrl}/${compactHash}`;
+  const deployedUrl = `${agency.siteUrl}/demo/${prospect.slug}/`;
+  const shareUrl = linkMode === 'deployed' ? deployedUrl : instantUrl;
   const scripts = useMemo(
-    () => generateOutreachBundle(prospect, previewUrl, agency),
-    [agency, previewUrl, prospect],
+    () => generateOutreachBundle(prospect, shareUrl, agency),
+    [agency, shareUrl, prospect],
   );
 
   const showNotice = (msg: string) => {
@@ -101,7 +124,7 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
   const smsDigits = phone.replace(/[^0-9+]/g, '');
   const smsHref = /\d/.test(smsDigits)
     ? `sms:${smsDigits}?body=${encodeURIComponent(
-        `안녕하세요, ${prospect.businessName} 대표님! 방금 통화드린 ${agency.agencyName}입니다. 무료 리뉴얼 시안 링크 공유드립니다.\n${previewUrl}`,
+        `안녕하세요, ${prospect.businessName} 대표님! 방금 통화드린 ${agency.agencyName}입니다. 무료 리뉴얼 시안 링크 공유드립니다.\n${shareUrl}`,
       )}`
     : '';
 
@@ -122,7 +145,7 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
           </p>
           <button
             type="button"
-            onClick={() => onOpenPreview(prospect)}
+            onClick={() => onOpenPreview(prospect, compactHash)}
             className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-extrabold text-[#090B10] hover:brightness-110"
           >
             <span>시안 열기</span>
@@ -232,6 +255,7 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
               rows={3}
               value={issuesText}
               onChange={(e) => setIssuesText(e.target.value)}
+              placeholder="비우면 선택한 업종의 기본 개선 포인트 3가지가 자동 적용됩니다 (직접 입력 시 줄바꿈/쉼표 구분)"
               className="factory-input resize-none"
             />
           </label>
@@ -239,7 +263,7 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
           <div className="grid gap-2 pt-2 sm:grid-cols-3">
             <button
               type="button"
-              onClick={() => onOpenPreview(prospect)}
+              onClick={() => onOpenPreview(prospect, compactHash)}
               className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 py-3 text-xs font-extrabold text-[#090B10] hover:brightness-110"
             >
               <ExternalLink className="h-3.5 w-3.5" />
@@ -247,7 +271,7 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
             </button>
             <button
               type="button"
-              onClick={() => handleCopy(previewUrl, '시안 공유 링크를 복사했습니다.')}
+              onClick={() => handleCopy(shareUrl, '시안 공유 링크를 복사했습니다.')}
               className="flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 py-3 text-xs font-bold text-white hover:bg-white/10"
             >
               <Copy className="h-3.5 w-3.5" />
@@ -287,6 +311,38 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
                 <span>복사하기</span>
               </button>
             </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0B1019] p-1.5">
+            <div className="grid min-w-0 flex-1 grid-cols-2 gap-1" role="group" aria-label="공유 링크 형식">
+              <button
+                type="button"
+                aria-pressed={linkMode === 'instant'}
+                onClick={() => setLinkMode('instant')}
+                className={`rounded-lg px-2 py-1.5 text-[11px] font-bold transition ${
+                  linkMode === 'instant'
+                    ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/40'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                즉시 공유 짧은 링크 (#p=)
+              </button>
+              <button
+                type="button"
+                aria-pressed={linkMode === 'deployed'}
+                onClick={() => setLinkMode('deployed')}
+                className={`rounded-lg px-2 py-1.5 text-[11px] font-bold transition ${
+                  linkMode === 'deployed'
+                    ? 'bg-sky-500/20 text-sky-200 ring-1 ring-sky-400/40'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                배포 전용 주소 (/demo/슬러그/)
+              </button>
+            </div>
+            <span className="shrink-0 px-2 font-mono text-[10px] font-bold text-slate-400">
+              {shareUrl.length}자
+            </span>
           </div>
 
           <div className="grid grid-cols-2 gap-1 rounded-xl border border-white/[0.08] bg-[#0B1019] p-1 sm:grid-cols-3">

@@ -4,7 +4,7 @@ import { ProspectBuilder } from './components/ProspectBuilder';
 import { ProspectSite } from './components/ProspectSite';
 import { getAgencyConfig } from './config/agency';
 import { getFallbackProspect, getProspectBySlug } from './data/registry';
-import { decodeProspectPreview, encodeProspectPreview } from './lib/previewCodec';
+import { decodeProspectPreview, encodeProspectPreview, isPreviewHash } from './lib/previewCodec';
 import type { AppRoute, ProspectConfig } from './types/prospect';
 
 declare global {
@@ -21,7 +21,7 @@ function getBasePath(): string {
 function resolveRoute(allowInitialHint: boolean): { route: AppRoute; notice?: string } {
   const fallback = getFallbackProspect();
 
-  if (window.location.hash && window.location.hash.includes('preview=')) {
+  if (window.location.hash && isPreviewHash(window.location.hash)) {
     const decoded = decodeProspectPreview(window.location.hash, fallback);
     if (decoded.valid) {
       return { route: { view: 'preview', prospect: decoded.prospect } };
@@ -82,7 +82,7 @@ export function App() {
           prev.view === 'preview' &&
           onBasePath &&
           hash.length > 1 &&
-          !hash.includes('preview=')
+          !isPreviewHash(hash)
         ) {
           return prev;
         }
@@ -141,8 +141,8 @@ export function App() {
     window.scrollTo(0, 0);
   };
 
-  const navigatePreview = (prospect: ProspectConfig) => {
-    const hash = encodeProspectPreview(prospect);
+  const navigatePreview = (prospect: ProspectConfig, customHash?: string) => {
+    const hash = customHash || encodeProspectPreview(prospect);
     setRoute({ view: 'preview', prospect });
     window.history.pushState(null, '', `${getBasePath()}${hash}`);
     window.scrollTo(0, 0);

@@ -217,4 +217,33 @@ describe('ReWeb Studio App', () => {
     expect(screen.getByText(/15초 육성 통화 멘트/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '문자 앱 열기' })).toBeInTheDocument();
   });
+
+  it('uses compact #p= preview URL, supports /demo/<slug>/ link toggle, and preserves #p= on section anchors', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: '30초 시안 생성기' }));
+
+    // Toggle to deployed short demo path
+    fireEvent.click(screen.getByRole('button', { name: /배포 전용 주소/ }));
+    expect(
+      screen.getByText(/https:\/\/devmtn30\.github\.io\/reweb-demos\/demo\/hangang-design\//),
+    ).toBeInTheDocument();
+
+    // Switch back to instant compact #p= link and open preview
+    fireEvent.click(screen.getByRole('button', { name: /즉시 공유 짧은 링크/ }));
+    expect(
+      screen.getByText(/https:\/\/devmtn30\.github\.io\/reweb-demos\/#p=/),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '미리보기 열기' }));
+    expect(window.location.hash.startsWith('#p=')).toBe(true);
+    expect(window.location.hash.length).toBeLessThan(300);
+
+    // Section anchor popstate preserves compact #p= preview
+    act(() => {
+      window.history.pushState(null, '', '/#portfolio');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    expect(screen.getAllByText(/한강 디자인 스튜디오/).length).toBeGreaterThan(0);
+    expect(screen.queryByText('30초 맞춤 시안 & 영업 문구 생성기')).toBeNull();
+  });
 });
