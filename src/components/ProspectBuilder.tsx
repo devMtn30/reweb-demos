@@ -99,7 +99,7 @@ export function ProspectBuilder({ onGoHome, onOpenPreview }: ProspectBuilderProp
   ];
 
   const smsDigits = phone.replace(/[^0-9+]/g, '');
-  const smsHref = smsDigits
+  const smsHref = /\d/.test(smsDigits)
     ? `sms:${smsDigits}?body=${encodeURIComponent(
         `안녕하세요, ${prospect.businessName} 대표님! 방금 통화드린 ${agency.agencyName}입니다. 무료 리뉴얼 시안 링크 공유드립니다.\n${previewUrl}`,
       )}`

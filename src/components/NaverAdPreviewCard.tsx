@@ -34,12 +34,16 @@ export function NaverAdPreviewCard({ prospect, onNotify }: NaverAdPreviewCardPro
 
   useEffect(() => {
     const nextPreset = NAVER_AD_PRESETS[prospect.industry];
-    setSearchQuery(`${extractShortRegion(prospect.region)} ${nextPreset.keywordSuffix}`.trim());
     setLabels([
       nextPreset.sublinks[0].label,
       nextPreset.sublinks[1].label,
       nextPreset.sublinks[2].label,
     ]);
+  }, [prospect.industry]);
+
+  useEffect(() => {
+    const nextPreset = NAVER_AD_PRESETS[prospect.industry];
+    setSearchQuery(`${extractShortRegion(prospect.region)} ${nextPreset.keywordSuffix}`.trim());
   }, [prospect.industry, prospect.region]);
 
   const model = useMemo(
@@ -121,7 +125,9 @@ export function NaverAdPreviewCard({ prospect, onNotify }: NaverAdPreviewCardPro
             )}
           </div>
           <p className="mt-1 text-xs text-slate-400">
-            메신저에 첨부할 검색 노출 예시 PNG와 실제 네이버 광고 등록용 214×214px 실사 3장을 즉시 뽑습니다.
+            {model.imageSublinkAllowed
+              ? '메신저에 첨부할 검색 노출 예시 PNG와 실제 네이버 광고 등록용 214×214px 실사 3장을 즉시 뽑습니다.'
+              : '병·의원 네이버 정책에 맞춘 텍스트 파워링크 노출 예시 PNG를 메신저 첨부용으로 즉시 뽑습니다.'}
           </p>
         </div>
 

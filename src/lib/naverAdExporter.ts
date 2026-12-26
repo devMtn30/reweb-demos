@@ -75,8 +75,8 @@ function roundRectPath(
   ctx.closePath();
 }
 
-function wrapTextLines(
-  ctx: CanvasRenderingContext2D,
+export function wrapTextLines(
+  measureText: (s: string) => number,
   text: string,
   maxWidth: number,
   maxLines: number,
@@ -89,7 +89,7 @@ function wrapTextLines(
   while (idx < chars.length) {
     const ch = chars[idx]!;
     const next = current + ch;
-    if (ctx.measureText(next).width <= maxWidth) {
+    if (measureText(next) <= maxWidth) {
       current = next;
       idx += 1;
     } else if (current.length > 0) {
@@ -110,16 +110,17 @@ function wrapTextLines(
 
   if (lines.length < maxLines && current.trim()) {
     lines.push(current.trimEnd());
+    current = '';
   }
 
-  const hasOverflow =
-    idx < chars.length || (lines.length === maxLines && current.trim().length > 0);
+  const remaining = chars.slice(idx).join('').trim();
+  const hasOverflow = remaining.length > 0 || current.trim().length > 0;
   if (hasOverflow && lines.length === maxLines) {
-    let last = lines[maxLines - 1]!;
-    while (last.length > 0 && ctx.measureText(`${last}…`).width > maxWidth) {
-      last = last.slice(0, -1);
+    const arr = Array.from(lines[maxLines - 1]!);
+    while (arr.length > 0 && measureText(`${arr.join('').trimEnd()}…`) > maxWidth) {
+      arr.pop();
     }
-    lines[maxLines - 1] = `${last.trimEnd()}…`;
+    lines[maxLines - 1] = `${arr.join('').trimEnd()}…`;
   }
 
   return lines;
@@ -196,9 +197,12 @@ export async function exportNaverAdPreviewPng(
   ctx.textBaseline = 'middle';
   ctx.fillText('N', 52, 50);
 
+  const measure = (s: string) => ctx.measureText(s).width;
+
   ctx.font = `700 18px ${fontStack}`;
   ctx.fillStyle = '#111827';
-  ctx.fillText(model.searchQuery, 88, 50);
+  const clampedQuery = wrapTextLines(measure, model.searchQuery, W - 180, 1)[0] ?? model.searchQuery;
+  ctx.fillText(clampedQuery, 88, 50);
 
   // Search magnifier glyph
   ctx.strokeStyle = '#03C75A';
@@ -262,8 +266,11 @@ export async function exportNaverAdPreviewPng(
   // Business name + 광고 badge
   ctx.font = `700 14px ${fontStack}`;
   ctx.fillStyle = '#111827';
-  ctx.fillText(model.businessName, contentX + 46, contentY + 2);
-  const nameW = ctx.measureText(model.businessName).width;
+  const clampedBizName =
+    wrapTextLines(measure, model.businessName, Math.max(120, leftColW - 104), 1)[0] ??
+    model.businessName;
+  ctx.fillText(clampedBizName, contentX + 46, contentY + 2);
+  const nameW = ctx.measureText(clampedBizName).width;
 
   roundRectPath(ctx, contentX + 54 + nameW, contentY + 2, 34, 18, 4);
   ctx.fillStyle = '#F3F4F6';
@@ -284,13 +291,13 @@ export async function exportNaverAdPreviewPng(
   // Blue Powerlink headline
   ctx.font = `700 17px ${fontStack}`;
   ctx.fillStyle = '#0068C3';
-  const headlineLines = wrapTextLines(ctx, model.headline, leftColW, 1);
+  const headlineLines = wrapTextLines(measure, model.headline, leftColW, 1);
   ctx.fillText(headlineLines[0] ?? model.headline, contentX, contentY + 54);
 
   // 2-line description
   ctx.font = `400 13.5px ${fontStack}`;
   ctx.fillStyle = '#374151';
-  const descLines = wrapTextLines(ctx, model.description, leftColW, 2);
+  const descLines = wrapTextLines(measure, model.description, leftColW, 2);
   descLines.forEach((line, i) => {
     ctx.fillText(line, contentX, contentY + 84 + i * 21);
   });
@@ -298,7 +305,9 @@ export async function exportNaverAdPreviewPng(
   // Callout pill
   const calloutY = contentY + 136;
   ctx.font = `600 12.5px ${fontStack}`;
-  const pillText = `📢  ${model.callout}`;
+  const rawPillText = `📢  ${model.callout}`;
+  const pillText =
+    wrapTextLines(measure, rawPillText, Math.max(120, leftColW - 44), 1)[0] ?? rawPillText;
   const pillW = Math.min(leftColW, ctx.measureText(pillText).width + 42);
   roundRectPath(ctx, contentX, calloutY, pillW, 38, 8);
   ctx.fillStyle = '#F8FAFC';

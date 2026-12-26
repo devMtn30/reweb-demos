@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { INDUSTRY_LIST } from '../data/industries';
 import { buildNaverAdModel, NAVER_AD_PRESETS } from '../data/naverAdPresets';
-import { computeSquareCropRect } from '../lib/naverAdExporter';
+import { computeSquareCropRect, wrapTextLines } from '../lib/naverAdExporter';
 import { CLIENT_PROSPECTS } from '../data/registry';
 
 describe('naverAdPresets & exporter crop math', () => {
@@ -56,5 +56,35 @@ describe('naverAdPresets & exporter crop math', () => {
       expect(port.sy).toBeGreaterThanOrEqual(0);
       expect(port.sy + port.size).toBeLessThanOrEqual(900);
     }
+  });
+
+  it('wraps text accurately without false ellipsis and handles surrogate pairs safely', () => {
+    const measure10 = (s: string) => Array.from(s).length * 10;
+
+    // Non-overflow 1 line
+    expect(wrapTextLines(measure10, '짧은제목', 426, 1)).toEqual(['짧은제목']);
+
+    // Exact-fit 2 lines (20 chars at 10px each, maxWidth=100, maxLines=2)
+    expect(wrapTextLines(measure10, '가나다라마바사아자차카타파하가나다라마바', 100, 2)).toEqual([
+      '가나다라마바사아자차',
+      '카타파하가나다라마바',
+    ]);
+
+    // Overflow 1 line & 2 lines
+    const over1 = wrapTextLines(measure10, '가나다라마바사아자차', 60, 1);
+    expect(over1).toHaveLength(1);
+    expect(over1[0]!.endsWith('…')).toBe(true);
+    expect(measure10(over1[0]!)).toBeLessThanOrEqual(60);
+
+    const over2 = wrapTextLines(measure10, '가나다라마바사아자차카타파하가나다라마바사', 100, 2);
+    expect(over2).toHaveLength(2);
+    expect(over2[1]!.endsWith('…')).toBe(true);
+    expect(measure10(over2[1]!)).toBeLessThanOrEqual(100);
+
+    // Surrogate-pair emojis stay intact (no lone surrogates)
+    const emojiLines = wrapTextLines(measure10, '😀😀😀😀😀😀😀', 40, 1);
+    expect(emojiLines).toHaveLength(1);
+    expect(emojiLines[0]!.endsWith('…')).toBe(true);
+    expect(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(emojiLines[0]!)).toBe(false);
   });
 });
