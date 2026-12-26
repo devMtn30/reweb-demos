@@ -51,8 +51,10 @@ const defaultFixes = [
 ];
 
 const parsedIssues = issuesRaw
-  ? issuesRaw
-      .split(',')
+  ? (issuesRaw.includes('\n')
+      ? issuesRaw.split(/\r?\n/)
+      : issuesRaw.split(/(?<!\d),|,(?!\d)/)
+    )
       .map((s) => s.trim())
       .filter(Boolean)
       .slice(0, 3)

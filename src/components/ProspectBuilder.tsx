@@ -74,14 +74,12 @@ export function ProspectBuilder({ onGoHome, onOpenPreview, onOpenShort }: Prospe
   const [scriptTab, setScriptTab] = useState<ScriptTab>('adCostSaving');
   const [toast, setToast] = useState('');
 
-  const customIssues = useMemo(
-    () =>
-      issuesText
-        .split(/\n|,/)
-        .map((s) => s.trim())
-        .filter(Boolean),
-    [issuesText],
-  );
+  const customIssues = useMemo(() => {
+    const raw = issuesText.trim();
+    if (!raw) return [];
+    const parts = raw.includes('\n') ? raw.split(/\r?\n/) : raw.split(/(?<!\d),|,(?!\d)/);
+    return parts.map((s) => s.trim()).filter(Boolean);
+  }, [issuesText]);
 
   const prospect = useMemo(
     () =>
@@ -235,10 +233,12 @@ export function ProspectBuilder({ onGoHome, onOpenPreview, onOpenShort }: Prospe
     track === 'track1' ? REGISTERED_SHORT_LINKS.filter(({ entry }) => entry.isSample) : [];
 
   const smsDigits = phone.replace(/[^0-9+]/g, '');
+  const smsMessage =
+    scriptTab === 'adCostPhoneSms'
+      ? `안녕하세요, ${prospect.businessName} 대표님! 방금 통화드린 ${agency.agencyName}입니다. 광고비 절감 무료 진단용 전용 시안 링크 공유드립니다.\n${shareUrl}`
+      : `안녕하세요, ${prospect.businessName} 대표님! 방금 통화드린 ${agency.agencyName}입니다. 무료 리뉴얼 시안 링크 공유드립니다.\n${shareUrl}`;
   const smsHref = /\d/.test(smsDigits)
-    ? `sms:${smsDigits}?body=${encodeURIComponent(
-        `안녕하세요, ${prospect.businessName} 대표님! 방금 통화드린 ${agency.agencyName}입니다. 무료 리뉴얼 시안 링크 공유드립니다.\n${shareUrl}`,
-      )}`
+    ? `sms:${smsDigits}?body=${encodeURIComponent(smsMessage)}`
     : '';
 
   return (

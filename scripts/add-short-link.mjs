@@ -84,8 +84,10 @@ const entry = {
   ...(Number.isFinite(spendRaw) && spendRaw >= 10 ? { defaultAdSpendManwon: Math.round(spendRaw) } : {}),
   ...(issuesRaw
     ? {
-        customIssues: issuesRaw
-          .split(',')
+        customIssues: (issuesRaw.includes('\n')
+          ? issuesRaw.split(/\r?\n/)
+          : issuesRaw.split(/(?<!\d),|,(?!\d)/)
+        )
           .map((s) => s.trim())
           .filter(Boolean)
           .slice(0, 4),

@@ -346,4 +346,34 @@ describe('ReWeb Studio App', () => {
       unmount();
     }
   });
+
+  it('preserves numeric thousand-separator commas in customIssues for wpjg6ad2 and single-line input', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: '30초 시안 생성기' }));
+
+    // 1. Quick-load 주식회사솔경 (/wpjg6ad2) and verify 2,500건 stays intact in #p= preview
+    fireEvent.click(screen.getByRole('button', { name: /주식회사솔경/ }));
+    fireEvent.click(screen.getByRole('button', { name: /미배포 임시 링크/ }));
+    fireEvent.click(screen.getByRole('button', { name: '미리보기 열기' }));
+
+    fireEvent.click(screen.getByRole('button', { name: /개선 포인트/i }));
+    expect(screen.getAllByText(/BEFORE · 불편 요소/i)).toHaveLength(3);
+    expect(screen.getByText(/2,500건 시공 신뢰가 약화됩니다/)).toBeInTheDocument();
+
+    // 2. Navigate back to /builder/ and verify single-line comma input keeps 2,500건 intact
+    act(() => {
+      window.history.replaceState(null, '', '/builder/');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    const issuesTextarea = screen.getByLabelText(/발견한 기존 사이트 문제점/);
+    fireEvent.change(issuesTextarea, {
+      target: { value: '문제 1, 2,500건 시공 신뢰, 문제 3' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /미배포 임시 링크/ }));
+    fireEvent.click(screen.getByRole('button', { name: '미리보기 열기' }));
+
+    fireEvent.click(screen.getByRole('button', { name: /개선 포인트/i }));
+    expect(screen.getAllByText(/BEFORE · 불편 요소/i)).toHaveLength(3);
+    expect(screen.getByText('2,500건 시공 신뢰')).toBeInTheDocument();
+  });
 });
