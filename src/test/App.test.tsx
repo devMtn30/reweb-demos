@@ -124,6 +124,8 @@ describe('ReWeb Studio App', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '30초 시안 생성기' }));
 
+    // Switch to temporary #p= link mode and open preview
+    fireEvent.click(screen.getByRole('button', { name: /미배포 임시 링크/ }));
     const nameInput = screen.getByLabelText('업체명');
     fireEvent.change(nameInput, { target: { value: '연남 공간 랩' } });
     fireEvent.click(screen.getByRole('button', { name: '미리보기 열기' }));
@@ -211,39 +213,75 @@ describe('ReWeb Studio App', () => {
     expect(screen.getByText(/병·의원 업종은 이미지형 서브링크가 제한됩니다/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '214×214 3장 저장' })).toBeNull();
 
-    // Confirm messenger script tabs work
+    // Confirm default cost-saving tab hides know-how, and messenger tabs work
+    expect(screen.getByText(/저희 자체 저단가 노출 구조 전환 방식/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '톡톡·카톡·당근' }));
     expect(screen.getByText(/네이버 5% 환급 쿠폰/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: '15초통화+문자' }));
     expect(screen.getByText(/15초 육성 통화 멘트/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '문자 앱 열기' })).toBeInTheDocument();
   });
 
-  it('uses compact #p= preview URL, supports /demo/<slug>/ link toggle, and preserves #p= on section anchors', () => {
+  it('defaults to 8-char short link, supports registered quick-load and ad-spend updates, and keeps #p= fallback', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '30초 시안 생성기' }));
 
-    // Toggle to deployed short demo path
-    fireEvent.click(screen.getByRole('button', { name: /배포 전용 주소/ }));
-    expect(
-      screen.getByText(/https:\/\/devmtn30\.github\.io\/reweb-demos\/demo\/hangang-design\//),
-    ).toBeInTheDocument();
+    // Default 8-char link (47 chars total) and cost-saving pitch tab
+    expect(screen.getByText(/https:\/\/devmtn30\.github\.io\/reweb-demos\/in8zyiil/)).toBeInTheDocument();
+    expect(screen.getByText('47자')).toBeInTheDocument();
+    expect(screen.getByText('등록됨 · 바로 열림')).toBeInTheDocument();
 
-    // Switch back to instant compact #p= link and open preview
-    fireEvent.click(screen.getByRole('button', { name: /즉시 공유 짧은 링크/ }));
+    // Quick-load real target (공간철거) and verify spend math updates
+    fireEvent.click(screen.getByRole('button', { name: /공간철거/ }));
+    expect(screen.getByText(/https:\/\/devmtn30\.github\.io\/reweb-demos\/dmmnmng7/)).toBeInTheDocument();
+    expect(screen.getByText(/월 150만 원대/)).toBeInTheDocument();
+    expect(screen.getByText(/월 약 60~105만 원/)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('추정 월 광고비 (만 원)'), { target: { value: '200' } });
+    fireEvent.click(screen.getByRole('button', { name: '40~60%' }));
+    expect(screen.getByText(/월 약 80~120만 원/)).toBeInTheDocument();
+
+    // Switch to fallback #p= link and confirm anchor guard still works
+    fireEvent.click(screen.getByRole('button', { name: /미배포 임시 링크/ }));
     expect(
       screen.getByText(/https:\/\/devmtn30\.github\.io\/reweb-demos\/#p=/),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: '미리보기 열기' }));
     expect(window.location.hash.startsWith('#p=')).toBe(true);
-    expect(window.location.hash.length).toBeLessThan(300);
+    // With 3 custom Korean issues loaded, fallback #p= is still compact (<700) vs 8-char /dmmnmng7 (47 total)
+    expect(window.location.hash.length).toBeLessThan(700);
 
-    // Section anchor popstate preserves compact #p= preview
     act(() => {
       window.history.pushState(null, '', '/#portfolio');
       window.dispatchEvent(new PopStateEvent('popstate'));
     });
-    expect(screen.getAllByText(/한강 디자인 스튜디오/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/공간철거/).length).toBeGreaterThan(0);
     expect(screen.queryByText('30초 맞춤 시안 & 영업 문구 생성기')).toBeNull();
+  });
+
+  it('resolves direct 8-char /<code>/ route, ignores initial hint on popstate, and preserves #section anchors', () => {
+    window.__REWEB_INITIAL_ROUTE__ = { view: 'short', code: 'dmmnmng7' };
+    window.history.replaceState(null, '', '/dmmnmng7/');
+
+    render(<App />);
+    expect(screen.getAllByText(/공간철거/).length).toBeGreaterThan(0);
+
+    // Clicking an in-page section anchor keeps the 8-char prospect view
+    act(() => {
+      window.history.pushState(null, '', '/dmmnmng7/#estimate');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    expect(screen.getAllByText(/공간철거/).length).toBeGreaterThan(0);
+
+    // Navigating home and back ignores __REWEB_INITIAL_ROUTE__
+    fireEvent.click(screen.getByRole('button', { name: '포트폴리오 홈' }));
+    expect(screen.getByText('아틀리에 공간 인테리어')).toBeInTheDocument();
+
+    act(() => {
+      window.history.replaceState(null, '', '/');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    expect(screen.getByText('아틀리에 공간 인테리어')).toBeInTheDocument();
   });
 });

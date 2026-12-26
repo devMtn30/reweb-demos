@@ -1,0 +1,52 @@
+{
+  "in8zyiil": {
+    "industry": "interior",
+    "businessName": "한강 디자인 스튜디오",
+    "region": "서울 마포구",
+    "phone": "02-333-0199",
+    "searchKeyword": "마포 인테리어",
+    "defaultAdSpendManwon": 100
+  },
+  "dmmnmng7": {
+    "industry": "demolition",
+    "businessName": "공간철거",
+    "region": "서울 · 경기 수도권",
+    "phone": "상담 대표번호 (기존 채널 연결)",
+    "currentSiteUrl": "https://hopereturn.co.kr/",
+    "searchKeyword": "서울 철거",
+    "defaultAdSpendManwon": 150,
+    "customIssues": [
+      "검색 광고에 3장 사진 서브링크가 빠져 클릭률 손해가 발생합니다",
+      "모바일 첫 화면에서 직영 여부와 보험·허가 신뢰 배지가 바로 보이지 않습니다",
+      "평수별 예상 견적 기준 없이 단순 문의만 유도해 전화 전환 전 이탈이 큽니다"
+    ]
+  },
+  "dmszkwx7": {
+    "industry": "demolition",
+    "businessName": "대호철거폐기물",
+    "region": "서울 · 경기 수도권",
+    "phone": "상담 대표번호 (기존 채널 연결)",
+    "currentSiteUrl": "https://blog.naver.com/daeho3124",
+    "searchKeyword": "서울 철거",
+    "defaultAdSpendManwon": 120,
+    "customIssues": [
+      "유료 파워링크 클릭이 일반 블로그로 떨어져 모바일 전환율이 낮습니다",
+      "검색 광고에 3장 사진 서브링크와 핵심 신뢰 배지가 빠져 있습니다",
+      "직영 작업 사례와 평수별 견적 흐름을 한눈에 볼 수 있는 전용 페이지가 없습니다"
+    ]
+  },
+  "plp6qc1k": {
+    "industry": "plumbing-leak",
+    "businessName": "우동누수설비",
+    "region": "서울 강남 · 수도권",
+    "phone": "상담 대표번호 (기존 채널 연결)",
+    "currentSiteUrl": "https://m.blog.naver.com/nusuboss8272",
+    "searchKeyword": "강남 누수탐지",
+    "defaultAdSpendManwon": 200,
+    "customIssues": [
+      "강남 누수탐지 고단가 클릭이 일반 모바일 블로그로 유입돼 이탈이 발생합니다",
+      "일상배상책임보험 안내와 증상별 자가진단 동선이 첫 화면에 없습니다",
+      "3장 사진 서브링크 없이 텍스트 위주로 노출돼 상위 경쟁사 대비 클릭 효율이 불리합니다"
+    ]
+  }
+}

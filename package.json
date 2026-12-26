@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "new-prospect": "node scripts/new-prospect.mjs"
+    "new-prospect": "node scripts/new-prospect.mjs",
+    "short-link": "node scripts/add-short-link.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",

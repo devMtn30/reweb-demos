@@ -153,9 +153,67 @@ for (const file of clientFiles) {
   sitemapUrls.push(`${siteUrl}/demo/${slug}/`);
 }
 
+// Private 8-char short link routes (/<code>/, intentionally excluded from sitemap.xml)
+const shortLinksPath = path.resolve('src/data/shortLinks.json');
+const reservedCodes = new Set(['builder', 'demo', 'photos', 'assets', 'index', '404']);
+let shortLinkCount = 0;
+if (fs.existsSync(shortLinksPath)) {
+  const shortLinks = JSON.parse(fs.readFileSync(shortLinksPath, 'utf8'));
+  const seenCodes = new Set();
+  for (const [rawCode, entry] of Object.entries(shortLinks)) {
+    const code = String(rawCode).trim().toLowerCase();
+    if (!/^(?=.*\d)[a-z0-9]{8}$/.test(code) || reservedCodes.has(code)) {
+      throw new Error(`Invalid or reserved short link code: ${rawCode}`);
+    }
+    if (seenCodes.has(code)) {
+      throw new Error(`Duplicate short link code: ${code}`);
+    }
+    seenCodes.add(code);
+    const title = `${escapeAttr(entry.businessName)} 모바일 리뉴얼 무료 시안 | ReWeb Studio`;
+    const description = `${escapeAttr(entry.region)} ${escapeAttr(entry.businessName)} — 고객 전환 중심 모바일 리뉴얼 무료 시안입니다.`;
+
+    const shortDir = path.join(distDir, code);
+    fs.mkdirSync(shortDir, { recursive: true });
+    let html = baseHtml;
+    html = replaceOrThrow(html, /<title>.*?<\/title>/s, `<title>${title}</title>`, `short:${code}:title`);
+    html = replaceOrThrow(
+      html,
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/s,
+      `<meta name="description" content="${description}" />`,
+      `short:${code}:description`,
+    );
+    html = replaceOrThrow(
+      html,
+      /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/s,
+      `<meta property="og:title" content="${title}" />`,
+      `short:${code}:og:title`,
+    );
+    html = replaceOrThrow(
+      html,
+      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/s,
+      `<meta property="og:description" content="${description}" />`,
+      `short:${code}:og:description`,
+    );
+    html = replaceOrThrow(
+      html,
+      /<link\s+rel="icon"\s+type="image\/svg\+xml"\s+href="\.\/favicon\.svg"\s*\/?>/s,
+      '<link rel="icon" type="image/svg+xml" href="../favicon.svg" />',
+      `short:${code}:favicon`,
+    );
+    html = replaceOrThrow(
+      html,
+      '</head>',
+      `  <meta name="robots" content="noindex,nofollow" />\n  <link rel="canonical" href="${siteUrl}/${code}/" />\n  <script>window.__REWEB_INITIAL_ROUTE__={view:'short',code:${JSON.stringify(code)}};</script>\n  </head>`,
+      `short:${code}:head-inject`,
+    );
+    fs.writeFileSync(path.join(shortDir, 'index.html'), html, 'utf8');
+    shortLinkCount += 1;
+  }
+}
+
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls
   .map((u) => `  <url><loc>${u}</loc><changefreq>weekly</changefreq></url>`)
   .join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
 
-console.log(`Generated dist/404.html, /builder/, ${clientFiles.length} prospect /demo/<slug>/ pages, and sitemap.xml.`);
+console.log(`Generated dist/404.html, /builder/, ${clientFiles.length} prospect /demo/<slug>/ pages, ${shortLinkCount} short /<code>/ pages, and sitemap.xml.`);

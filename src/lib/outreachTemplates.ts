@@ -2,7 +2,15 @@ import { formatKrw, type AgencyConfig } from '../config/agency';
 import { buildNaverAdModel } from '../data/naverAdPresets';
 import type { ProspectConfig } from '../types/prospect';
 
+export interface AdAuditOptions {
+  monthlyAdSpendManwon?: number;
+  savingMinPct?: number;
+  savingMaxPct?: number;
+  searchKeyword?: string;
+}
+
 export interface OutreachBundle {
+  adCostSaving: string;
   naverMessenger: string;
   phoneThenSms: string;
   instagramDm: string;
@@ -11,15 +19,31 @@ export interface OutreachBundle {
   followUpDay6: string;
 }
 
+function clampInt(raw: number | undefined, fallback: number, min: number, max: number): number {
+  if (typeof raw !== 'number' || !Number.isFinite(raw)) return fallback;
+  return Math.max(min, Math.min(max, Math.round(raw)));
+}
+
 export function generateOutreachBundle(
   prospect: ProspectConfig,
   previewUrl: string,
   agency: AgencyConfig,
+  adAudit?: AdAuditOptions,
 ): OutreachBundle {
   const name = prospect.businessName;
   const earlyBird = formatKrw(agency.offerEarlyBirdKrw);
   const regular = formatKrw(agency.offerRegularKrw);
   const ad = buildNaverAdModel(prospect);
+  const keyword = (adAudit?.searchKeyword ?? ad.searchQuery).trim() || ad.searchQuery;
+
+  const spend = clampInt(adAudit?.monthlyAdSpendManwon, 100, 10, 5000);
+  const minPct = clampInt(adAudit?.savingMinPct, 40, 10, 75);
+  const maxPct = Math.max(minPct, clampInt(adAudit?.savingMaxPct, 70, minPct, 80));
+  const afterLow = Math.max(1, Math.round(spend * (1 - maxPct / 100)));
+  const afterHigh = Math.max(afterLow, Math.round(spend * (1 - minPct / 100)));
+  const savedLow = Math.max(1, spend - afterHigh);
+  const savedHigh = Math.max(savedLow, spend - afterLow);
+
   const issueBullets = prospect.detectedIssues
     .slice(0, 3)
     .map((issue, idx) => `${idx + 1}. ${issue.before}`)
@@ -29,8 +53,21 @@ export function generateOutreachBundle(
     ? '이미지형 서브링크 3장(214×214 규격) + 홍보문구'
     : '텍스트 확장소재(홍보문구·서브링크)';
 
+  const adCostSaving = `안녕하세요, ${name} 대표님.
+방금 네이버에서 "${keyword}" 검색하다가 상단 광고를 보고 연락드렸습니다.
+
+현재 노출 중인 구간은 클릭당 단가가 가장 높은 영역에 몰려 있어, 월 ${spend}만 원대 안팎 기준으로 보더라도 비슷한 노출·문의 대비 약 ${minPct}~${maxPct}% (월 약 ${savedLow}~${savedHigh}만 원 / 재구성 시 월 ${afterLow}~${afterHigh}만 원대 수준)의 절감 여지가 보입니다.
+
+저희 자체 저단가 노출 구조 전환 방식으로 재구성하면, 같은 문의 흐름을 유지하면서도 불필요하게 새는 클릭비를 크게 줄일 수 있습니다. (구체적인 전환 방식은 5분 계정 점검 시 시뮬레이션으로 직접 보여드립니다.)
+
+말로만 드리기 죄송해서, 광고 유입 직후 바로 전화 문의로 이어지는 ${name} 전용 모바일 시안까지 미리 무료로 만들어 보았습니다.
+${previewUrl}
+
+1분만 둘러보시고, 현재 광고비에서 실제로 얼마나 줄일 수 있는지 무료 진단만 가볍게 받아보시겠어요?
+5분 무료 진단 후 실제 절감 여지가 확인되지 않으면 진행하지 않으셔도 됩니다 (진단 비용 0원).`;
+
   const naverMessenger = `안녕하세요, ${name} 대표님!
-네이버에서 "${ad.searchQuery}" 검색 화면을 보다가 바로 쓰실 수 있는 모바일 홈페이지 시안과 파워링크 노출 예시를 먼저 만들어 보았습니다.
+네이버에서 "${keyword}" 검색 화면을 보다가 바로 쓰실 수 있는 모바일 홈페이지 시안과 파워링크 노출 예시를 먼저 만들어 보았습니다.
 
 👇 스마트폰으로 5초 만에 확인하기
 ${previewUrl}
@@ -46,14 +83,14 @@ ${previewUrl}
 
   const phoneThenSms = `[15초 육성 통화 멘트 — 사전 수신 동의 확보]
 "사장님 안녕하세요, 네이버 지도에서 ${name} 보고 연락드렸습니다.
-'${ad.searchQuery}' 검색했을 때 잘 보이도록 모바일 홈페이지 무료 시안이랑 광고 노출 예시를 먼저 만들어 뒀는데, 필요 없으시면 안 하셔도 됩니다.
+'${keyword}' 검색했을 때 잘 보이도록 모바일 홈페이지 무료 시안이랑 광고 노출 예시를 먼저 만들어 뒀는데, 필요 없으시면 안 하셔도 됩니다.
 링크만 문자로 한 통 보내드려도 될까요?"
 
 ----------------------------------------
 
 [구두 동의 직후 발송 문자(LMS)]
 안녕하세요, ${name} 대표님! 방금 통화드린 ${agency.agencyName}입니다.
-"${ad.searchQuery}" 검색 연동용 무료 리뉴얼 시안 공유드립니다.
+"${keyword}" 검색 연동용 무료 리뉴얼 시안 공유드립니다.
 
 ▶ 시안 바로 보기: ${previewUrl}
 
@@ -103,6 +140,7 @@ ${previewUrl}`;
 ${previewUrl}`;
 
   return {
+    adCostSaving,
     naverMessenger,
     phoneThenSms,
     instagramDm,

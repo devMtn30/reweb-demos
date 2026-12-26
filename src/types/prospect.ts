@@ -72,4 +72,5 @@ export type AppRoute =
   | { view: 'home' }
   | { view: 'builder' }
   | { view: 'demo'; slug: string }
+  | { view: 'short'; code: string }
   | { view: 'preview'; prospect: ProspectConfig };

@@ -4,12 +4,17 @@ import { ProspectBuilder } from './components/ProspectBuilder';
 import { ProspectSite } from './components/ProspectSite';
 import { getAgencyConfig } from './config/agency';
 import { getFallbackProspect, getProspectBySlug } from './data/registry';
+import { getShortLinkProspect, isValidShortCode } from './data/shortLinks';
 import { decodeProspectPreview, encodeProspectPreview, isPreviewHash } from './lib/previewCodec';
 import type { AppRoute, ProspectConfig } from './types/prospect';
 
 declare global {
   interface Window {
-    __REWEB_INITIAL_ROUTE__?: { view: 'home' } | { view: 'builder' } | { view: 'demo'; slug: string };
+    __REWEB_INITIAL_ROUTE__?:
+      | { view: 'home' }
+      | { view: 'builder' }
+      | { view: 'demo'; slug: string }
+      | { view: 'short'; code: string };
   }
 }
 
@@ -33,6 +38,10 @@ function resolveRoute(allowInitialHint: boolean): { route: AppRoute; notice?: st
   }
 
   const params = new URLSearchParams(window.location.search);
+  const queryShort = params.get('s');
+  if (queryShort && getShortLinkProspect(queryShort)) {
+    return { route: { view: 'short', code: queryShort.trim().toLowerCase() } };
+  }
   const queryDemo = params.get('demo');
   if (queryDemo && getProspectBySlug(queryDemo)) {
     return { route: { view: 'demo', slug: queryDemo } };
@@ -41,6 +50,9 @@ function resolveRoute(allowInitialHint: boolean): { route: AppRoute; notice?: st
   if (allowInitialHint && window.__REWEB_INITIAL_ROUTE__) {
     const init = window.__REWEB_INITIAL_ROUTE__;
     if (init.view === 'builder') return { route: { view: 'builder' } };
+    if (init.view === 'short' && getShortLinkProspect(init.code)) {
+      return { route: { view: 'short', code: init.code.trim().toLowerCase() } };
+    }
     if (init.view === 'demo' && getProspectBySlug(init.slug)) {
       return { route: { view: 'demo', slug: init.slug } };
     }
@@ -54,6 +66,13 @@ function resolveRoute(allowInitialHint: boolean): { route: AppRoute; notice?: st
   const demoMatch = pathname.match(/\/demo\/([a-z0-9-]+)\/?$/);
   if (demoMatch?.[1] && getProspectBySlug(demoMatch[1])) {
     return { route: { view: 'demo', slug: demoMatch[1] } };
+  }
+  const shortMatch = pathname.match(/\/([a-z0-9]{8})\/?$/i);
+  if (shortMatch?.[1]) {
+    const candidate = shortMatch[1].toLowerCase();
+    if (isValidShortCode(candidate) && getShortLinkProspect(candidate)) {
+      return { route: { view: 'short', code: candidate } };
+    }
   }
 
   return { route: { view: 'home' } };
@@ -86,6 +105,12 @@ export function App() {
         ) {
           return prev;
         }
+        if (prev.view === 'short' && hash.length > 1 && !isPreviewHash(hash)) {
+          const shortPathRegex = new RegExp(`/${prev.code}/?$`, 'i');
+          if (shortPathRegex.test(pathname)) {
+            return prev;
+          }
+        }
         return resolveRoute(false).route;
       });
     };
@@ -114,6 +139,13 @@ export function App() {
         'content',
         `${p.region} ${p.businessName} 고객 전환 중심 모바일 리뉴얼 무료 시안입니다.`,
       );
+    } else if (route.view === 'short') {
+      const p = getShortLinkProspect(route.code) ?? getFallbackProspect();
+      document.title = `${p.businessName} 모바일 리뉴얼 무료 시안 | ${agency.agencyName}`;
+      descMeta?.setAttribute(
+        'content',
+        `${p.region} ${p.businessName} 맞춤형 무료 리뉴얼 시안입니다.`,
+      );
     } else {
       document.title = `${route.prospect.businessName} 모바일 리뉴얼 무료 시안 | ${agency.agencyName}`;
       descMeta?.setAttribute(
@@ -141,6 +173,13 @@ export function App() {
     window.scrollTo(0, 0);
   };
 
+  const navigateShort = (code: string) => {
+    const clean = code.trim().toLowerCase();
+    setRoute({ view: 'short', code: clean });
+    window.history.pushState(null, '', `${getBasePath()}${clean}/`);
+    window.scrollTo(0, 0);
+  };
+
   const navigatePreview = (prospect: ProspectConfig, customHash?: string) => {
     const hash = customHash || encodeProspectPreview(prospect);
     setRoute({ view: 'preview', prospect });
@@ -149,11 +188,22 @@ export function App() {
   };
 
   if (route.view === 'builder') {
-    return <ProspectBuilder onGoHome={navigateHome} onOpenPreview={navigatePreview} />;
+    return (
+      <ProspectBuilder
+        onGoHome={navigateHome}
+        onOpenPreview={navigatePreview}
+        onOpenShort={navigateShort}
+      />
+    );
   }
 
   if (route.view === 'demo') {
     const prospect = getProspectBySlug(route.slug) ?? getFallbackProspect();
+    return <ProspectSite prospect={prospect} onGoHome={navigateHome} />;
+  }
+
+  if (route.view === 'short') {
+    const prospect = getShortLinkProspect(route.code) ?? getFallbackProspect();
     return <ProspectSite prospect={prospect} onGoHome={navigateHome} />;
   }
 
